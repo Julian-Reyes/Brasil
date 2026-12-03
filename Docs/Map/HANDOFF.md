@@ -2,6 +2,27 @@
 
 Read this first, then `README.md`, `DesignPriorities.md` and `Tools/GeoPipeline/README.md`.
 
+No Mac mini at hand? Test in Unreal from the MacBook on an AWS GPU VM: `CloudTesting.md`.
+
+## READ THIS FIRST NEXT SESSION (written 2026-12-03, end of Session 18, MacBook)
+
+Latest branch: **`macbook/compressed-map`** (= `macbook/centro` + the compressed-map plan + `CloudTesting.md`).
+Read this summary out loud to the user at the start of the session.
+
+1. **Where we are.** Sessions 5-17 (Vidigal, beaches, Copacabana, Forte, Centro, landmarks) are built by the
+   pipeline but have **never been opened in Unreal**. Most open work waits on that walk-around.
+2. **What the user is doing next:** driving the test areas in Unreal, on the Mac mini or an AWS GPU VM
+   (`CloudTesting.md`; the AWS GPU quota request takes days, so ask whether it was filed). The import and test
+   steps are below ("Checklist", "What to test in the editor"); add `L_Rio_Test_Centro` (Sessions 16-17).
+3. **Compressed map: proposal written, decisions on hold.** `CompressedMap.md` has the measured distance budget
+   (signature drive 23.6 km real -> 14-16 km, ~9-11 min) and the method (1:1 islands, strip cuts, generated
+   connectors). The user decides **D1-D5 only after the drive** (Copacabana -> Centro ~5 km vs 2-3 km; lagoon at
+   0.8; Copacabana protected; Lagoa -> Botafogo inner loop; Sambodromo / Maracana out). Ask for the drive's
+   findings and the D1-D5 answers, write them in `DesignPriorities.md`, then build `test_botafogo_flamengo` and
+   `scripts/layout_compressed.py` (`CompressedMap.md` -> section 6).
+4. While driving, time Posto 6 -> Leme (3.46 km real), Leblon -> Arpoador (4.25 km) and the Lagoa ring, and judge
+   the Santos Dumont runway (1.3 km real). Session log: `MacBookSessionNotes.md` -> Session 18.
+
 ## START HERE ON THE MAC MINI (written 2026-11-24, updated 2026-11-25 on the MacBook)
 
 Branch: **`macbook/centro`** (= `macbook/beach-life` + the Centro area and the landmark registry, Sessions 16-17;
