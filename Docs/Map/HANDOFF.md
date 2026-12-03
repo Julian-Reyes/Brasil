@@ -255,7 +255,10 @@ problems 1-2). What the laptop can still do, most useful first:
    prototype layout. Recommended before the walk-around.
    **Proposal written 2026-12-03 (Session 18): `CompressedMap.md`** (measured distance budget, islands / strip
    cuts / connectors, config sketch). Waiting on decisions D1-D5, then `test_botafogo_flamengo` and
-   `scripts/layout_compressed.py`.
+   `scripts/layout_compressed.py`. **User (2026-12-03): decides D1-D5 only after driving the test areas in
+   Unreal**; don't start the layout prototype before that. While driving, time Av. Atlantica Posto 6 -> Leme
+   (3.46 km real, D3), the beach Leblon -> Arpoador (4.25 km) and the Lagoa ring (D2), and look at the Santos
+   Dumont runway (D1).
 2. **`test_leblon_vidigal` ground 20-35 m too high:** old bug. `test_vidigal` replaces it for Vidigal, but the
    Leblon side only exists in the old area; find the cause so bigger areas don't inherit it.
 3. **Small polish, better judged after the walk-around:** a water channel (canaleta) along the escadarias; cap
