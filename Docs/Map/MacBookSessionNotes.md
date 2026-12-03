@@ -1010,3 +1010,19 @@ Monumento aos Pracinhas (31 m twin pillars). New blockout materials `M_Landmark`
   (`landmarks.osm_id_str`).
 * Not found anywhere public (all estimates): Paco Imperial, Sao Bento, CCBB, Belas Artes, MAR, Outeiro, Arco do Teles
   (OSM 42.4 m rejected), Ilha Fiscal tower, both forts. Candelaria's 63 m dome has a single non-technical source.
+
+## Session 18 (2026-12-03, MacBook): compressed map plan
+
+Branch `macbook/compressed-map` (from `macbook/centro`). Docs only plus one measuring script; nothing to import.
+
+* **`CompressedMap.md`**: the Phase 3 proposal. What goes in, a measured distance budget per leg of the signature
+  drive, the pipeline method (rigid 1:1 islands, strip cuts inside districts, generated connectors, ports and
+  seams), a `compressed_map` config sketch, rule checks, open decisions D1-D5, next steps.
+* **`scripts/measure_routes.py`**: shortest car-road distances between 16 district anchors on the local OSM
+  extract. Main numbers: the signature drive Vidigal -> Praca Maua along the coast is ~23.6 km real; Leme -> Praca XV
+  is 11.9 km; Leblon -> Arpoador beach is 4.25 km; Posto 6 -> Leme is 3.46 km.
+* Measured from OSM too: Santos Dumont runways 1,259 m and 1,319 m, almost due N-S (the floor for the airport
+  leg); Tunel Novo ~250 m per bore; Reboucas ~2.8 km in total; Tunel Velho ~295 m.
+* Finding: a ~14-16 km signature drive (~9-11 min) meets the README target without compressing the hero beach or
+  Copacabana hard, but Copacabana -> Centro comes out at ~5 km by road, not the 2-3 km in `DesignPriorities.md`,
+  if the runway and the Botafogo / Aterro landmarks are kept (decision D1).

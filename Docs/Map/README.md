@@ -33,7 +33,7 @@ Content/ThirdPerson/        original template, untouched
 
 * [x] Phase 1: project inspected, git + LFS, folders, World Partition levels, Third Person map preserved
 * [x] Phase 2: reproducible OSM + Copernicus pipeline, fixed CRS, validation reports, licence records
-* [ ] Phase 3: reference map of the full area done (`reference/full.png`); compressed road-graph proposal next
+* [ ] Phase 3: reference map of the full area done (`reference/full.png`); compressed-map proposal written (`CompressedMap.md`, 2026-12-03), layout prototype next
 * [x] Phase 4: Leblon / Av. Niemeyer / Vidigal test, built, imported, verified and walkable (`Phase4_TestReport.md`)
 
 **Design priorities:** `DesignPriorities.md`. Hero area 1 is the Leblon to Arpoador beach, protected from

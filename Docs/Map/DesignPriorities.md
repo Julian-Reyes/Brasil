@@ -107,6 +107,7 @@ by road in reality), but each district, when you are in it, feels like the real 
   Flamengo-Gloria waterfront, Centro (port, Praca XV, SAARA, Cinelandia), Lapa / Santa Teresa edge, the airport.
 * Connectors (compress): Botafogo and Flamengo residential blocks, the length of the Aterro, Centro's office
   blocks between the landmark clusters, the inland streets behind the beaches (rule 3 of hero area 1).
+* Measured budget and pipeline method (proposal, open decisions D1-D5): `CompressedMap.md`.
 * Signature drive kept: Copacabana -> Tunel Novo -> Botafogo bay (Pao de Acucar view) -> Aterro do Flamengo
   along the water (MAM, Monumento aos Pracinhas, Marina da Gloria) -> airport -> Centro.
 

@@ -253,6 +253,9 @@ problems 1-2). What the laptop can still do, most useful first:
    Lagoa, Pavao-Pavaozinho), how they connect, what gets cut or squeezed, and how the scale rules in
    `DesignPriorities.md` become pipeline settings. Either a written proposal first or straight to a top-down
    prototype layout. Recommended before the walk-around.
+   **Proposal written 2026-12-03 (Session 18): `CompressedMap.md`** (measured distance budget, islands / strip
+   cuts / connectors, config sketch). Waiting on decisions D1-D5, then `test_botafogo_flamengo` and
+   `scripts/layout_compressed.py`.
 2. **`test_leblon_vidigal` ground 20-35 m too high:** old bug. `test_vidigal` replaces it for Vidigal, but the
    Leblon side only exists in the old area; find the cause so bigger areas don't inherit it.
 3. **Small polish, better judged after the walk-around:** a water channel (canaleta) along the escadarias; cap
