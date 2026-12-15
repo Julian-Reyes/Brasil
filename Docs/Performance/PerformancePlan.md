@@ -37,16 +37,44 @@ beach drivable on the M1 (8-10 fps -> ~24 fps in the editor). They are **not** t
 
 ## 1. Target hardware (DECISION NEEDED FIRST)
 
-Proposed tiers. These are assumptions to **validate** before we lock them (Steam Hardware Survey for the GPU
-mix, Brazilian retail/used-market data, and if possible a publisher's or a Brazilian studio's player telemetry).
+### Market research (2026-12-15)
 
-| Tier | Example hardware (proposal) | Resolution / render scale | Target | Notes |
+What we found (sources at the end of this section). **There is no public Brazil-only GPU breakdown**: Valve's
+Steam Hardware Survey is global, so Brazil has to be inferred from retail and survey data.
+
+* **PC is ~21 % of Brazilian players** (Pesquisa Game Brasil 2026: PC 21.1 %, consoles 24 %, mobile 44.1 %).
+  Older PGB editions found **notebooks were the most-used computer type (54 %)**; no 2026 split was published.
+* **Best-selling notebook in Brazil (Buscape, 2026): Lenovo IdeaPad 1i, Core i5-1235U, 8 GB RAM, integrated Intel
+  Iris Xe.** Typical of the machines a large part of the audience actually owns.
+* **Best-selling graphics cards on Mercado Livre: RX 580 8 GB** (cheap, often refurbished or cut-down "2048SP"
+  variants that perform closer to an RX 570), RTX 3050 6 GB; newer lists show the RTX 5060 rising. Very old GT 730 /
+  GT 610 cards still sell (office PCs getting a cheap upgrade).
+* **Global Steam leaders** (RTX 3060 / RTX 5070, ~3.5-4 % each) describe the *wealthier* part of the market, not our floor.
+* **Affordability:** minimum wage R$ 1,621/month (2026); the GECEX 852/2026 resolution raised import duties on PC
+  parts in 2026 (reports disagree on how much it hits gaming GPUs). Upgrades are slow; old hardware stays in use.
+* **Reference game:** GTA V / FiveM roleplay is hugely popular in Brazil. GTA V's minimum is a **GTX 660 2 GB /
+  HD 7870, 8 GB RAM**. Matching "runs where GTA V runs" is the clearest commercial promise we can make.
+
+### Tiers (proposal, updated with the research)
+
+| Tier | Example hardware | Resolution / render scale | Target | Notes |
 |---|---|---|---|---|
-| **Min spec (Low)** | 4-core CPU of ~2014-2017 (Core i5 4th-7th gen / Ryzen 3 1200), **8 GB RAM**, GTX 750 Ti / GTX 1050 2 GB-class GPU, **HDD**, Windows 10 64-bit | 720p internal, upscaled to 1080p | **30 fps locked**, 1 % lows >= 25 fps | Has to be a *real machine on the desk* |
-| **Integrated (Very Low, stretch)** | Laptop with Intel UHD 620 / AMD Vega 8, 8 GB shared RAM | 540-720p internal | 30 fps target, best effort | Huge share of Brazilian notebooks; decide in/out explicitly |
-| **Recommended (Medium)** | GTX 1060 / 1650 / RX 580, 16 GB, SSD | 1080p, 67-100 % scale | 60 fps | The bulk of "gamer" PCs |
-| **High** | RTX 2060+ / RX 6600+ | 1080p-1440p | 60 fps | Optional extras (better shadows, TSR, more draw distance) |
-| Dev reference | M1 Mac mini (8-core GPU, 16 GB) | 1080p | sanity check only | Roughly between Min and Medium on GPU |
+| **Very Low (integrated)** | Core i5-1235U-class notebook, **Iris Xe** / Radeon Vega 7-8, **8 GB shared RAM**, SSD | 540-720p internal + FSR to 1080p | 30 fps | The best-selling notebook in Brazil. **Recommended: in scope**, decided for real at the P3 gate |
+| **Min spec (Low)** | 4-core CPU ~2014-2017 (i5 4th-7th gen / Ryzen 3 1200 / FX-8350), **8 GB RAM**, **GTX 1050 Ti / GTX 970 / RX 570-580 (incl. 2048SP)**, HDD or cheap SATA SSD, Windows 10 | 720p internal + FSR to 1080p | **30 fps locked**, 1 % lows >= 25 fps | Roughly GTA V-era hardware: "if GTA V runs, this runs" |
+| **Recommended (Medium)** | GTX 1660 / RTX 3050 6 GB / RX 6600, 16 GB, SSD | 1080p, 67-100 % | 60 fps | Today's budget gaming PC in Brazil |
+| **High** | RTX 3060 / RTX 5060 and up | 1080p-1440p | 60 fps+ | Optional extras (better shadows, TSR, more draw distance) |
+| Dev reference | M1 Mac mini (8-core GPU, ~2.6 TFLOPS, 16 GB) | 1080p | proxy only | GPU roughly in the GTX 1050 Ti-1650 class: **a decent GPU proxy for Low**, not for DX11, drivers, 8 GB RAM or HDDs |
+
+Sources: [PGB 2026 (Canaltech)](https://canaltech.com.br/hardware/pesquisa-game-brasil-2026-pc-gamer-vive-nova-era-de-ouro-no-pais/),
+[best-selling notebooks (Buscape)](https://www.buscape.com.br/notebook/conteudo/notebooks-mais-vendidos),
+[best-selling GPUs (Mercado Livre)](https://www.mercadolivre.com.br/mais-vendidos/MLB1658),
+[Steam survey Nov 2026 (gaugedb)](https://gaugedb.com/insights/steam-hardware-survey),
+[import duty increase (Adrenaline)](https://www.adrenaline.com.br/hardware/aumento-imposto-importacao-cpu-ram-gpu-moba/),
+[minimum wage (Trading Economics)](https://tradingeconomics.com/brazil/minimum-wages),
+[FiveM requirements](https://docs.fivem.net/docs/client-manual/system-requirements/),
+[UE Windows RHI settings](https://dev.epicgames.com/documentation/en-us/unreal-engine/windows-settings-in-the-unreal-engine-project-settings).
+Still to verify: UE 5.8's DX11/SM5 status in the official release notes (the editor still offers "DirectX 11 & 12 (SM5)";
+Lumen dropped DX11 in 5.5, which doesn't matter because Low has no Lumen).
 
 Consequences of this table (if accepted):
 
@@ -96,7 +124,8 @@ integrated tier is in scope, one UHD 620 laptop. Without them, every number belo
 | Item | Min spec budget |
 |---|---|
 | Process RAM | <= 4.5 GB |
-| VRAM (2 GB cards) | <= 1.6 GB total; texture pool <= 700 MB |
+| VRAM (4 GB cards: 1050 Ti / RX 570) | <= 3 GB total; texture pool <= 1.2 GB |
+| Integrated (8 GB shared, Very Low) | process + GPU memory <= 4.5 GB together; texture pool <= 600 MB |
 | Streaming bandwidth at top car speed | <= 30 MB/s sustained (HDD-safe) |
 | Initial load to driving | <= 60 s on HDD |
 | Install size | <= 20 GB |
@@ -262,7 +291,7 @@ pipeline (a build fails if an asset breaks it).
 |---|---|---|
 | **UE5's floor is high** | UE5 targets DX12/SM6 hardware; its low end is less polished than Unity URP's | **Gate after Phase 3:** if the vertical slice can't hold 30 fps at 720p on the min-spec PC, re-evaluate the engine (Unity URP is the main alternative; the GeoPipeline is engine-agnostic: OBJ + manifest) |
 | DX11 deprecation | min spec needs DX11/SM5 | verify UE 5.8 DX11 status now; DX12 on old GPUs is a fallback with more stutter |
-| Integrated GPUs | large share of Brazilian laptops | decide in/out at Phase 0; if in, a Very Low tier with 540p + FSR |
+| Integrated GPUs | Iris Xe 8 GB notebooks are the best-selling notebooks in Brazil | proposed in scope (Very Low, 540-720p + FSR); confirmed or dropped at the P3 gate with a real Iris Xe laptop |
 | Mac as dev machine | perf differs from Windows; Metal != DX11 | all decisions from Windows measurements |
 | Scope creep in "AAA" | content outgrows budgets | budgets enforced by tools (§10) |
 | Disk/RAM on the M1 | imports filled 24 GB of swap today | import per district, restart between big imports, move generated data to an external SSD |
@@ -273,7 +302,7 @@ pipeline (a build fails if an asset breaks it).
 
 | # | Phase | Work | Exit target | Status |
 |---|---|---|---|---|
-| P0 | **Targets** | Confirm the tier table (§1) with data; buy/borrow the min-spec PC; decide integrated GPUs in/out; verify UE 5.8 DX11 status | Signed-off spec table; min-spec PC running a packaged build of the beach | not started |
+| P0 | **Targets** | Market research done 2026-12-15 (§1); sign off the tiers; buy/borrow a min-spec PC (used i5 + GTX 1050 Ti / RX 570-580, 8 GB, HDD) and an Iris Xe 8 GB notebook; verify UE 5.8 DX11 status | Signed-off spec table; min-spec PC running a packaged build of the beach | research done; hardware + sign-off open |
 | P1 | **Measurement** | Perf route on the hero beach; automated capture in packaged builds (Win + Mac); report script | One command produces a perf report; baseline recorded for today's build | not started |
 | P2 | **Renderer baseline** | Our `DefaultScalability.ini` (§3); RT/HWRT/mesh distance fields off at project level; Substrate decision; DX11 path; FSR plugin; tier auto-detect | Beach (current content) >= 30 fps Low on min spec *or* clear evidence that geometry is the limit | not started |
 | P3 | **Geometry pipeline** | Adaptive terrain (or Landscape); building kit + instancing + LODs; simple collision; per-asset budgets in the pipeline; vertex AO bake | Beach: <= 1.5 M visible tris, <= 2,000 draws; 30 fps Low on min spec; **engine gate (§11)** | not started |
