@@ -4,6 +4,27 @@ Read this first, then `README.md`, `DesignPriorities.md` and `Tools/GeoPipeline/
 
 No Mac mini at hand? Test in Unreal from the MacBook on an AWS GPU VM: `CloudTesting.md`.
 
+## LATEST (2026-12-15, Mac mini): all five test areas are in Unreal and drivable
+
+* Built every area on the mini from the local BBBike extract (downloaded in 512 KB range requests; the server
+  refuses large single downloads), then imported `test_vidigal`, `test_leblon_arpoador`, `test_lagoa`,
+  `test_copacabana` (new level `L_Rio_Test_Copacabana`) and `test_centro` (new level `L_Rio_Test_Centro`).
+* Blockout materials: re-importing a palette OBJ does not create new materials. The 96 missing ones were created
+  directly from the `.mtl` colours (same graph as the originals: one VectorParameter "Param" -> Base Color).
+* **Car:** `ChaosVehiclesPlugin` enabled; Vehicle template copied to `/Game/VehicleTemplate` + `/Game/Vehicles`.
+  All five test levels use `BP_VehicleAdvGameMode` as GameMode override (Play = sports car at the level's
+  PlayerStart, snapped onto a road). The project default stays Third Person.
+* **Performance on the M1 (8-core GPU, 16 GB):** first drive ran at 8-10 fps (GPU-bound). Now ~24 fps on the hero
+  beach: `import_area.py` turns **Nanite on** with a 100 % fallback (complex collision is built from the fallback,
+  so it stays exact; road height at Posto 9 unchanged), applied to all 858 imported meshes. Plus a machine-local
+  render profile in `Config/UserEngine.ini` (git-excluded via `.git/info/exclude`): no Lumen, no volumetric
+  clouds, TAA, 75 % resolution, standard shadow maps (17.7 vs 12 fps against VSM), physics step 1/20 s.
+  Visual target agreed with the user: GTA San Andreas, not GT6. Next lever: terrain grid 2-2.5 m -> 5 m
+  (terrain is ~70 % of all triangles; the DEM is only 10 m).
+* The 2026-12-15 Epic launcher update emptied the legacy `LauncherInstalled.dat`, which made UE show "Convert
+  Project". Fixed locally by restoring the UE_5.8 entry. Never "Open a copy" / convert.
+* Drive-test findings and the D1-D5 answers below are still open.
+
 ## READ THIS FIRST NEXT SESSION (written 2026-12-03, end of Session 18, MacBook)
 
 Latest branch: **`macbook/compressed-map`** (= `macbook/centro` + the compressed-map plan + `CloudTesting.md`).

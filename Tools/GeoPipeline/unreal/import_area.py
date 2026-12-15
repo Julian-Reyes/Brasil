@@ -61,10 +61,18 @@ for e in m["actors"]:
         if mat is None:  # e.g. beach slots before SM_BeachPalette.obj was imported once (see GeoPipeline README)
             raise RuntimeError("missing material " + MATERIALS + str(slot.material_slot_name) + " for " + path)
         mesh.set_material(i, mat)
-    # Nanite off: complex collision would come from the simplified Nanite fallback mesh, not the real surface
-    nanite = mesh.get_editor_property("nanite_settings")
-    nanite.enabled = False
-    mesh.set_editor_property("nanite_settings", nanite)
+    # Nanite on for rendering (a 9 fps -> 38 fps difference on the M1 Mac mini, 2026-12-15). Complex collision is
+    # built from the Nanite *fallback* mesh, so the fallback keeps 100 % of the triangles: collision stays exact.
+    # set_nanite_settings(..., apply_changes=True) rebuilds; set_editor_property alone does not.
+    nanite = mesh_sub.get_nanite_settings(mesh)
+    nanite.enabled = True
+    nanite.generate_fallback = unreal.NaniteGenerateFallback.ENABLED
+    nanite.fallback_target = unreal.NaniteFallbackTarget.PERCENT_TRIANGLES
+    nanite.fallback_percent_triangles = 1.0
+    nanite.fallback_relative_error = 0.0
+    nanite.keep_percent_triangles = 1.0
+    nanite.trim_relative_error = 0.0
+    mesh_sub.set_nanite_settings(mesh, nanite, True)
     mesh_sub.remove_collisions(mesh)
     body = mesh.get_editor_property("body_setup")
     body.set_editor_property("collision_trace_flag",
