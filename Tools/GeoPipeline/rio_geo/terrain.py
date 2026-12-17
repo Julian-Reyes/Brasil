@@ -158,6 +158,265 @@ def grid_mesh(hf_z, west, south, step, ix0, ix1, iy0, iy1, pivot_e, pivot_n):
     return verts, tris, normals
 
 
+def compute_terrain_error_tolerance(hf, road_weight=None, building_polys=None, terrace_polys=None,
+                                    headland_polys=None, water_polys=None, tcfg=None):
+    """Build a per-cell vertical error tolerance map (metres) for error-driven quadtree refinement.
+
+    Any quad (x, y, s) is subdivided if its exact max vertical deviation from its two corner triangles
+    exceeds the minimum tolerance inside that quad.
+    - Road/stair/turnaround corridors, terraces, rebuilt headlands: tight tolerance (~0.06 m -> 2-2.5 m where curved/sloped, coarse where dead-flat).
+    - Built-up blocks & canal/water banks: medium tolerance (~0.25 m).
+    - Open hillsides, beach sand, sea/lagoon beds: coarse tolerance (~0.50 m).
+    """
+    from rasterio.transform import from_origin
+    tcfg = tcfg or {}
+    ny, nx = hf.shape
+    ncy, ncx = ny - 1, nx - 1
+
+    tol_open = float(tcfg.get("error_open_m", 0.50))
+    tol_block = float(tcfg.get("error_block_m", 0.25))
+    tol_corridor = float(tcfg.get("error_corridor_m", 0.06))
+
+    tol = np.full((ncy, ncx), tol_open, dtype=np.float32)
+
+    tf = from_origin(hf.west, hf.south + ncy * hf.step, hf.step, hf.step)
+
+    def _rast(polys, buf_m=0.0):
+        if not polys:
+            return np.zeros((ncy, ncx), dtype=bool)
+        geoms = [g.buffer(buf_m) if buf_m > 0 else g for g in polys if g is not None and not g.is_empty]
+        if not geoms:
+            return np.zeros((ncy, ncx), dtype=bool)
+        arr = rasterize(((g, 1) for g in geoms), out_shape=(ncy, ncx), transform=tf,
+                        fill=0, dtype="uint8", all_touched=True)[::-1]
+        return arr > 0
+
+    if building_polys:
+        bmask = _rast(building_polys, buf_m=float(tcfg.get("building_buffer_m", 3.0)))
+        tol[bmask] = np.minimum(tol[bmask], tol_block)
+
+    if water_polys:
+        wmask = _rast(water_polys, buf_m=0.0)
+        bank = ndimage.binary_dilation(wmask, iterations=2) ^ ndimage.binary_erosion(wmask, iterations=1)
+        tol[bank] = np.minimum(tol[bank], tol_corridor * 1.5)
+
+    if terrace_polys:
+        tmask = _rast(terrace_polys, buf_m=float(tcfg.get("terrace_buffer_m", 4.0)))
+        tol[tmask] = np.minimum(tol[tmask], tol_corridor)
+
+    if headland_polys:
+        hmask = _rast(headland_polys, buf_m=float(tcfg.get("headland_buffer_m", 2.0)))
+        tol[hmask] = np.minimum(tol[hmask], tol_corridor * 1.5)
+
+    if road_weight is not None:
+        rw_c = np.maximum.reduce([
+            road_weight[:-1, :-1], road_weight[:-1, 1:],
+            road_weight[1:, :-1], road_weight[1:, 1:],
+        ])
+        tol[rw_c > float(tcfg.get("road_weight_l0", 0.15))] = np.minimum(
+            tol[rw_c > float(tcfg.get("road_weight_l0", 0.15))], tol_corridor
+        )
+
+    return tol
+
+
+def build_adaptive_terrain_tiles(hf, tol_map, ntx, nty, per_tile, max_level=3, min_size=1):
+    """Build 2:1 balanced, error-driven quadtree terrain meshes for every tile (ti, tj) with zero T-junctions.
+
+    Each quad (x, y, s) is subdivided while s > min_size and the true heightfield deviates from the quad's
+    two-triangle planar surface by more than the minimum error tolerance in tol_map[y:y+s, x:x+s].
+    Balancing runs globally across the entire AOI so adjacent tiles share exact edge vertices and normals.
+    Returns dict[(ti, tj)] -> (verts, tris, normals) in tile-local coordinates (pivot at tile SW corner).
+    """
+    ny, nx = hf.shape
+    ncy, ncx = ny - 1, nx - 1
+    assert ncy == nty * per_tile and ncx == ntx * per_tile
+
+    max_s = 1 << max_level
+
+    # Precompute bilinear interpolation grids for each power-of-two size s in {2, 4, 8, ...}
+    interp_uv = {}
+    s_tmp = 2
+    while s_tmp <= max_s:
+        u = np.linspace(0.0, 1.0, s_tmp + 1, dtype=np.float64)
+        U, V = np.meshgrid(u, u)
+        interp_uv[s_tmp] = (U, V)
+        s_tmp <<= 1
+
+    z_arr = hf.z
+
+    def _quad_max_error(x, y, s):
+        sub = z_arr[y:y + s + 1, x:x + s + 1]
+        z00, z10, z01, z11 = sub[0, 0], sub[0, -1], sub[-1, 0], sub[-1, -1]
+        U, V = interp_uv[s]
+        # Exact piecewise-linear surface of triangles (BL,BR,TR) [U >= V] and (BL,TR,TL) [U < V]
+        plane = np.where(
+            U >= V,
+            z00 + U * (z10 - z00) + V * (z11 - z10),
+            z00 + U * (z11 - z01) + V * (z01 - z00),
+        )
+        return float(np.abs(sub - plane).max())
+
+    def _tile_spans(n):
+        """Partition [0, n) into power-of-two blocks <= max_s (exact for 200 -> 25x8; 250 -> 31x8 + 2)."""
+        spans = []
+        pos = 0
+        while pos < n:
+            rem = n - pos
+            s = max_s
+            while s > rem:
+                s >>= 1
+            spans.append((pos, s))
+            pos += s
+        return spans
+
+    # Precompute root squares per tile, keeping global tile ownership (ti, tj)
+    root_quads = []
+    x_spans = _tile_spans(per_tile)
+    y_spans = _tile_spans(per_tile)
+    for ti in range(ntx):
+        ox = ti * per_tile
+        for tj in range(nty):
+            oy = tj * per_tile
+            for dx, sx in x_spans:
+                for dy, sy in y_spans:
+                    s = min(sx, sy)
+                    for xx in range(ox + dx, ox + dx + sx, s):
+                        for yy in range(oy + dy, oy + dy + sy, s):
+                            root_quads.append((xx, yy, s, ti, tj))
+
+    # Top-down error-driven subdivision
+    leaves = []
+    stack = list(root_quads)
+    while stack:
+        x, y, s, ti, tj = stack.pop()
+        if s > min_size:
+            t_min = float(tol_map[y:y + s, x:x + s].min())
+            if _quad_max_error(x, y, s) > t_min:
+                h = s >> 1
+                stack.append((x, y, h, ti, tj))
+                stack.append((x + h, y, h, ti, tj))
+                stack.append((x, y + h, h, ti, tj))
+                stack.append((x + h, y + h, h, ti, tj))
+                continue
+        leaves.append((x, y, s, ti, tj))
+
+    # Global cell_size map for 2:1 balancing (guaranteed crack-free across tile boundaries)
+    cell_size = np.empty((ncy, ncx), dtype=np.uint8)
+    for x, y, s, _, _ in leaves:
+        cell_size[y:y + s, x:x + s] = s
+
+    # Iterative 2:1 balance: no leaf may touch a neighbor smaller than s // 2
+    while True:
+        next_leaves = []
+        changed = False
+        for x, y, s, ti, tj in leaves:
+            if s >= 4:
+                half = s >> 1
+                need_split = False
+                if y > 0 and int(cell_size[y - 1, x:x + s].min()) < half:
+                    need_split = True
+                elif y + s < ncy and int(cell_size[y + s, x:x + s].min()) < half:
+                    need_split = True
+                elif x > 0 and int(cell_size[y:y + s, x - 1].min()) < half:
+                    need_split = True
+                elif x + s < ncx and int(cell_size[y:y + s, x + s].min()) < half:
+                    need_split = True
+                if need_split:
+                    changed = True
+                    for cx, cy in ((x, y), (x + half, y), (x, y + half), (x + half, y + half)):
+                        cell_size[cy:cy + half, cx:cx + half] = half
+                        next_leaves.append((cx, cy, half, ti, tj))
+                    continue
+            next_leaves.append((x, y, s, ti, tj))
+        leaves = next_leaves
+        if not changed:
+            break
+
+    # Precompute smooth global normals so tile seams share identical normals
+    gy, gx = np.gradient(hf.z, hf.step)
+    n_len = np.sqrt(gx * gx + gy * gy + 1.0)
+    gnx = -gx / n_len
+    gny = -gy / n_len
+    gnz = 1.0 / n_len
+
+    # Group leaves by tile and triangulate with center-fan on any edge touching a finer neighbor
+    by_tile = {(ti, tj): [] for ti in range(ntx) for tj in range(nty)}
+    for leaf in leaves:
+        by_tile[(leaf[3], leaf[4])].append(leaf)
+
+    result = {}
+    step = hf.step
+    for (ti, tj), tile_leaves in by_tile.items():
+        ox = ti * per_tile
+        oy = tj * per_tile
+        vmap = {}
+        verts = []
+        norms = []
+        tris = []
+
+        def _vid(ix, iy):
+            key = iy * nx + ix
+            vid = vmap.get(key)
+            if vid is None:
+                vid = len(verts)
+                vmap[key] = vid
+                verts.append(((ix - ox) * step, (iy - oy) * step, float(hf.z[iy, ix])))
+                norms.append((float(gnx[iy, ix]), float(gny[iy, ix]), float(gnz[iy, ix])))
+            return vid
+
+        for x, y, s, _, _ in tile_leaves:
+            bl = _vid(x, y)
+            br = _vid(x + s, y)
+            tr = _vid(x + s, y + s)
+            tl = _vid(x, y + s)
+            if s == 1:
+                tris.append((bl, br, tr))
+                tris.append((bl, tr, tl))
+                continue
+            half = s >> 1
+            split_s = (y > 0) and (cell_size[y - 1, x] < s or cell_size[y - 1, x + s - 1] < s)
+            split_n = (y + s < ncy) and (cell_size[y + s, x] < s or cell_size[y + s, x + s - 1] < s)
+            split_w = (x > 0) and (cell_size[y, x - 1] < s or cell_size[y + s - 1, x - 1] < s)
+            split_e = (x + s < ncx) and (cell_size[y, x + s] < s or cell_size[y + s - 1, x + s] < s)
+            if not (split_s or split_n or split_w or split_e):
+                tris.append((bl, br, tr))
+                tris.append((bl, tr, tl))
+                continue
+            c = _vid(x + half, y + half)
+            if split_s:
+                ms = _vid(x + half, y)
+                tris.append((c, bl, ms))
+                tris.append((c, ms, br))
+            else:
+                tris.append((c, bl, br))
+            if split_e:
+                me = _vid(x + s, y + half)
+                tris.append((c, br, me))
+                tris.append((c, me, tr))
+            else:
+                tris.append((c, br, tr))
+            if split_n:
+                mn = _vid(x + half, y + s)
+                tris.append((c, tr, mn))
+                tris.append((c, mn, tl))
+            else:
+                tris.append((c, tr, tl))
+            if split_w:
+                mw = _vid(x, y + half)
+                tris.append((c, tl, mw))
+                tris.append((c, mw, bl))
+            else:
+                tris.append((c, tl, bl))
+
+        result[(ti, tj)] = (
+            np.asarray(verts, dtype=np.float64),
+            np.asarray(tris, dtype=np.int64),
+            np.asarray(norms, dtype=np.float64),
+        )
+    return result
+
+
 # --------------------------------------------------------------------------------------------- inland water
 def select_water_bodies(ref_polygons, bbox, wcfg):
     """Inland water polygons (lagoons, lakes, canals, ...) from the OSM reference layer that touch the AOI.
@@ -226,7 +485,13 @@ def water_surface_triangles(poly, level, pivot):
 
 
 def load_terrain_from_manifest(manifest, bbox, step):
-    """Rebuild the generated (road-carved) terrain heightfield from build_area's Terrain tile OBJs."""
+    """Rebuild the generated (road-carved) terrain heightfield from terrain_heightfield.npz (preferred,
+    required for adaptive terrain meshes) or fall back to legacy uniform Terrain tile OBJs."""
+    from pathlib import Path
+    hf_path = manifest.get("terrain_heightfield")
+    if hf_path and Path(hf_path).exists():
+        data = np.load(hf_path)
+        return Heightfield(float(data["west"]), float(data["south"]), float(data["step"]), data["z"].astype(np.float64))
     w, s, e, n = bbox
     nx, ny = int(round((e - w) / step)) + 1, int(round((n - s) / step)) + 1
     z = np.full((ny, nx), np.nan)

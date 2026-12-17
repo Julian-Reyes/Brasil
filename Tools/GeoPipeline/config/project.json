@@ -29,15 +29,16 @@
       "tile_size_m": 500.0,
       "terrain_grid_m": 2.0,
       "unreal_folder": "Test_LeblonVidigal",
-      "always_loaded": true
+      "always_loaded": false
     },
     "test_leblon_arpoador": {
       "description": "Hero area 1 test: the beach from Mirante do Leblon to Pedra do Arpoador, back to the south shore of Lagoa (Delfim Moreira, Vieira Souto, Ataulfo de Paiva / Visconde de Piraja, Jardim de Alah).",
       "bbox_utm": [681500.0, 7456000.0, 686000.0, 7458500.0],
       "tile_size_m": 500.0,
       "terrain_grid_m": 2.5,
+      "max_terrain_triangles": 600000,
       "unreal_folder": "Test_LeblonArpoador",
-      "always_loaded": true
+      "always_loaded": false
     },
     "test_copacabana": {
       "description": "Copacabana, Leme and Urca test: Pedra do Arpoador and Forte de Copacabana to the Leme point, back to Cantagalo / Pavao-Pavaozinho, Morro da Babilonia, Urca, Praia Vermelha and the Pao de Acucar.",
@@ -45,7 +46,7 @@
       "tile_size_m": 500.0,
       "terrain_grid_m": 2.5,
       "unreal_folder": "Test_Copacabana",
-      "always_loaded": true,
+      "always_loaded": false,
       "beach": {"front_roads": ["Avenida Atlântica"], "beach_names": ["Praia de Copacabana", "Praia do Leme"],
                 "feature_set": "copacabana"}
     },
@@ -55,7 +56,7 @@
       "tile_size_m": 500.0,
       "terrain_grid_m": 2.5,
       "unreal_folder": "Test_Centro",
-      "always_loaded": true
+      "always_loaded": false
     },
     "test_lagoa": {
       "description": "Lagoa Rodrigo de Freitas: the lagoon with its islands, the Epitacio Pessoa / Borges de Medeiros ring, Corte do Cantagalo, Jardim de Alah canal, Parque dos Patins, edges of Humaita / Jardim Botanico / Gavea racecourse.",
@@ -63,7 +64,7 @@
       "tile_size_m": 500.0,
       "terrain_grid_m": 2.5,
       "unreal_folder": "Test_Lagoa",
-      "always_loaded": true
+      "always_loaded": false
     },
     "test_vidigal": {
       "description": "Starting area: the whole Vidigal favela on the Morro Dois Irmaos slope (Av. Pres. Joao Goulart switchbacks, the becos / stairs), the Av. Niemeyer entrance, Praia do Vidigal and the Sheraton, and the Trilha Dois Irmaos up to both peaks.",
@@ -71,7 +72,7 @@
       "tile_size_m": 500.0,
       "terrain_grid_m": 2.0,
       "unreal_folder": "Test_Vidigal",
-      "always_loaded": true
+      "always_loaded": false
     }
   },
 
@@ -82,6 +83,24 @@
     "license": "Copernicus DEM GLO-30 licence (free, worldwide, incl. commercial, attribution required)",
     "attribution": "Produced using Copernicus WorldDEM-30 (c) DLR e.V. 2010-2014 and (c) Airbus Defence and Space GmbH 2014-2018 provided under COPERNICUS by the European Union and ESA; all rights reserved.",
     "processed_resolution_m": 10.0
+  },
+
+  "terrain_mesh": {
+    "_doc": "Error-driven 2:1 balanced quadtree terrain meshing & separate coarse collision (D3 / PerformancePlan §5). Quads subdivide only where vertical deviation exceeds tolerance: <=18 cm on roads/terraces/headlands, <=60 cm in built-up blocks, <=1.25 m on open hillsides/sand/water.",
+    "adaptive": true,
+    "max_level": 3,
+    "collision_mesh": true,
+    "collision_min_level": 1,
+    "collision_error_scale": 2.2,
+    "road_weight_l0": 0.45,
+    "building_buffer_m": 2.0,
+    "terrace_buffer_m": 3.0,
+    "headland_buffer_m": 2.0,
+    "error_corridor_m": 0.18,
+    "error_block_m": 0.60,
+    "error_open_m": 1.25,
+    "max_tile_triangles": 45000,
+    "max_avg_tile_triangles": 20000
   },
 
   "osm": {

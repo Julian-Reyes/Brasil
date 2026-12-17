@@ -1,0 +1,118 @@
+{
+  "_doc": "Fixed benchmark camera viewpoints and drive routes in Unreal source-frame centimetres (X=East, Y=South, Z=Up). Keep coordinates constant across builds so results stay comparable between the M1 Mac mini and Windows test PCs.",
+  "levels": {
+    "L_Rio_Test_LeblonArpoador": {
+      "map_path": "/Game/Rio/Maps/L_Rio_Test_LeblonArpoador",
+      "description": "Hero area 1: Leblon to Arpoador beachfront, Jardim de Alah, Ipanema urban blocks, Pedra do Arpoador, Cantagalo overlook.",
+      "viewpoints": [
+        {
+          "id": "VP01_Niemeyer_Cliff",
+          "description": "Av. Niemeyer cliff road looking east-northeast across Leblon beach and skyline",
+          "location_cm": [-284812.0, 450406.0, 1320.0],
+          "rotation_deg": {"pitch": -5.0, "yaw": -25.0, "roll": 0.0}
+        },
+        {
+          "id": "VP02_Leblon_Drive_East",
+          "description": "Av. Delfim Moreira (Leblon) driving east along beachfront boulevard",
+          "location_cm": [-229681.0, 418747.0, 354.0],
+          "rotation_deg": {"pitch": -3.0, "yaw": -8.0, "roll": 0.0}
+        },
+        {
+          "id": "VP03_JardimDeAlah_Canal",
+          "description": "Elevated view above Jardim de Alah canal mouth looking north toward Lagoa",
+          "location_cm": [-159314.0, 411477.0, 1200.0],
+          "rotation_deg": {"pitch": -12.0, "yaw": -85.0, "roll": 0.0}
+        },
+        {
+          "id": "VP04_Posto9_BeachLife",
+          "description": "Av. Vieira Souto at Posto 9 looking east-southeast across umbrellas, sand, and Arpoador",
+          "location_cm": [-48653.0, 416084.0, 350.0],
+          "rotation_deg": {"pitch": -4.0, "yaw": 18.0, "roll": 0.0}
+        },
+        {
+          "id": "VP05_Posto9_Skyline_West",
+          "description": "Posto 9 beachfront looking west down the Ipanema-Leblon tower line toward Dois Irmaos",
+          "location_cm": [-42386.0, 418146.0, 400.0],
+          "rotation_deg": {"pitch": -2.0, "yaw": -174.0, "roll": 0.0}
+        },
+        {
+          "id": "VP06_Ipanema_Inland_Urban",
+          "description": "Rua Visconde de Piraja urban commercial canyon looking east",
+          "location_cm": [-71687.0, 388574.0, 670.0],
+          "rotation_deg": {"pitch": -3.0, "yaw": -1.2, "roll": 0.0}
+        },
+        {
+          "id": "VP07_Arpoador_LookWest",
+          "description": "Pedra do Arpoador summit looking west-northwest across the full 4 km beach and skyline",
+          "location_cm": [94000.0, 463500.0, 1800.0],
+          "rotation_deg": {"pitch": -6.0, "yaw": -156.0, "roll": 0.0}
+        },
+        {
+          "id": "VP08_Cantagalo_Overlook",
+          "description": "Cantagalo / Pavao-Pavaozinho high overlook (z=80 m) looking southwest across Ipanema and beach",
+          "location_cm": [50651.0, 348764.0, 8000.0],
+          "rotation_deg": {"pitch": -18.0, "yaw": 138.0, "roll": 0.0}
+        }
+      ],
+      "drive": {
+        "id": "DRIVE_VieiraSouto",
+        "description": "Smooth 10-second beachfront drive along Av. Vieira Souto (Posto 10 -> Posto 9 -> Posto 8)",
+        "duration_s": 10.0,
+        "pitch_deg": -3.0,
+        "waypoints_cm": [
+          [-116203.0, 411370.0, 350.0],
+          [-94528.0, 412895.0, 350.0],
+          [-48653.0, 416084.0, 350.0],
+          [-15000.0, 418400.0, 350.0],
+          [20162.0, 420855.0, 355.0]
+        ]
+      },
+      "streaming_drive": {
+        "id": "DRIVE_200kmh_Leblon_Arpoador",
+        "description": "Full 3.55 km Leblon (Posto 12) -> Arpoador (Posto 7) beachfront drive at 200 km/h (55.6 m/s) testing World Partition streaming hitches",
+        "duration_s": 64.0,
+        "pitch_deg": -3.0,
+        "waypoints_cm": [
+          [-265832.0, 427766.0, 355.0],
+          [-209996.0, 417019.0, 350.0],
+          [-159314.0, 411477.0, 350.0],
+          [-94528.0, 412895.0, 350.0],
+          [-48653.0, 416084.0, 350.0],
+          [20162.0, 420855.0, 350.0],
+          [78112.0, 439193.0, 360.0]
+        ]
+      }
+    },
+    "L_Rio_Test_Vidigal": {
+      "map_path": "/Game/Rio/Maps/L_Rio_Test_Vidigal",
+      "description": "Starting area: Vidigal hub, escadarias, dense favela streets, and sea mirante.",
+      "viewpoints": [
+        {
+          "id": "VP01_Vidigal_Hub_Praca",
+          "description": "Vidigal central hub praca looking toward campinho and shops",
+          "location_cm": [-365150.0, 495100.0, 4300.0],
+          "rotation_deg": {"pitch": -6.0, "yaw": 170.0, "roll": 0.0}
+        },
+        {
+          "id": "VP02_Vidigal_Escadaria_Base",
+          "description": "Base of Escadaria do Niemeyer looking up the climb",
+          "location_cm": [-361622.0, 509346.0, 350.0],
+          "rotation_deg": {"pitch": 10.0, "yaw": -160.0, "roll": 0.0}
+        },
+        {
+          "id": "VP03_Vidigal_Mirante1_Sea",
+          "description": "Mirante 1 on Av. Pres. Joao Goulart looking out over roofs toward the sea",
+          "location_cm": [-424826.0, 529191.0, 12650.0],
+          "rotation_deg": {"pitch": -14.0, "yaw": 92.0, "roll": 0.0}
+        },
+        {
+          "id": "VP04_Vidigal_Upper_Aerial",
+          "description": "Upper Vidigal aerial overview across dense favela infill",
+          "location_cm": [-402000.0, 507000.0, 13000.0],
+          "rotation_deg": {"pitch": -22.0, "yaw": 45.0, "roll": 0.0}
+        }
+      ],
+      "drive": null
+    }
+  }
+}

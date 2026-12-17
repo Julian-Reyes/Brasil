@@ -48,13 +48,13 @@ else:
     sl = spawn(unreal.SkyLight, "SkyLight")
     c = sl.get_component_by_class(unreal.SkyLightComponent)
     c.set_editor_property("mobility", unreal.ComponentMobility.MOVABLE)
-    c.set_editor_property("real_time_capture", True)
+    c.set_editor_property("real_time_capture", False)
 
     fog = spawn(unreal.ExponentialHeightFog, "ExponentialHeightFog", loc=unreal.Vector(-5600, -50, -6850))
     c = fog.get_component_by_class(unreal.ExponentialHeightFogComponent)
     c.set_editor_property("fog_density", 0.0436)
     c.set_editor_property("fog_height_falloff", 0.2)
-    spawn(unreal.VolumetricCloud, "VolumetricCloud")
+    # VolumetricCloud intentionally omitted (D2 / PerformancePlan §3): cheap SkyAtmosphere + SM_SkySphere dome instead.
 
     sky = actor_sub.spawn_actor_from_object(unreal.load_asset("/Engine/EngineSky/SM_SkySphere"), O)
     sky.set_actor_label("SM_SkySphere")

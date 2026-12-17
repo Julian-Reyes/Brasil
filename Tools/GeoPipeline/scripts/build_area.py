@@ -321,6 +321,7 @@ def main():
                     level, change = ter.flatten_area(ground, sel.geometry.union_all(), fl["blend_m"])
                     log(f"flattened {fl['name']}: level {level:.2f} m (max change {change:.1f} m)")
         pts = gpd.read_file(osm / "reference.gpkg", layer="points")
+        rebuilt_headlands = []
         for hd in hcfg.get("rebuild", []):
             rock = ref[ref["name"].astype(str).eq(hd["polygon_name"])]
             peak = pts[pts["name"].astype(str).eq(hd["peak"])]
@@ -330,6 +331,7 @@ def main():
             poly = rock.geometry.union_all()
             near = ref[ref["natural"].astype(str).eq("bare_rock") & ref.geometry.intersects(poly.buffer(hd["merge_m"]))]
             poly = shapely.union_all([poly, *near.geometry])
+            rebuilt_headlands.append(poly)
             top = ter.rebuild_headland(ground, poly, (peak.geometry.x.iat[0], peak.geometry.y.iat[0]), hd["ele_m"], hd)
             log(f"headland {hd['polygon_name']}: rebuilt to {top:.1f} m (peak {hd['peak']} {hd['ele_m']} m), "
                 f"{poly.area:.0f} m2")
@@ -362,7 +364,7 @@ def main():
     nodes_xy = {r["osmid"]: (r.geometry.x, r.geometry.y) for _, r in nodes.iterrows()}
     # Tiered vertical alignment: each tier follows the terrain already carved by the tiers above it, so side
     # streets meet avenues at the avenue's height and parallel cycleways/footways sit on the same platform.
-    profiles, fixed, terrain = [None] * len(surf), {}, ground
+    profiles, fixed, terrain, road_weight = [None] * len(surf), {}, ground, np.zeros(ground.shape)
     for tier in rd.SOLVE_TIERS:
         mask = surf["group"].isin(tier).to_numpy()
         tier_profiles, node_z = rd.solve_profiles(surf[mask], nodes_xy, terrain.sample, fixed, rcfg)
@@ -371,7 +373,8 @@ def main():
         fixed.update({k: v for k, v in node_z.items() if k not in fixed})
         done = [i for i, prof in enumerate(profiles) if prof is not None]
         samples = rd.corridor_samples(surf.iloc[done], [profiles[i] for i in done], rcfg)
-        terrain = ter.Heightfield(ground.west, ground.south, step, ter.carve_roads(ground, samples)[0])
+        carved_z, road_weight = ter.carve_roads(ground, samples)
+        terrain = ter.Heightfield(ground.west, ground.south, step, carved_z)
         log(f"  tier {'/'.join(tier)}: {int(mask.sum())} edges solved")
     log(f"roads: {len(surf)} surface edges, {len(tunnels)} tunnel edges skipped, {len(samples)} corridor samples")
 
@@ -527,12 +530,72 @@ def main():
     tiles = {(i, j): {"Terrain": MeshBuilder(), "Roads": MeshBuilder(), "Buildings": MeshBuilder(),
                       "Water": MeshBuilder()}
              for i in range(ntx) for j in range(nty)}
+    terrain_col_meshes = {}
+    tm_cfg = CONFIG.get("terrain_mesh", {"adaptive": False})
+    if tm_cfg.get("adaptive", False):
+        max_lvl = int(tm_cfg.get("max_level", 3))
+        t_polys = [t["polygon"] for t in terr] + [s_["corridor"] for s_ in hub_stairs] + [p_["polygon"] for p_ in pads]
+        w_polys = [b["geom"] for b in water_bodies]
+        h_polys = locals().get("rebuilt_headlands", [])
+        tol_map = ter.compute_terrain_error_tolerance(
+            terrain, road_weight=road_weight, building_polys=list(buildings.geometry),
+            terrace_polys=t_polys, headland_polys=h_polys, water_polys=w_polys, tcfg=tm_cfg,
+        )
+        adaptive_tiles = ter.build_adaptive_terrain_tiles(
+            terrain, tol_map, ntx, nty, per_tile, max_level=max_lvl, min_size=1
+        )
+        if tm_cfg.get("collision_mesh", True):
+            col_scale = float(tm_cfg.get("collision_error_scale", 2.0))
+            col_min_size = 1 << int(tm_cfg.get("collision_min_level", 1))
+            col_tiles = ter.build_adaptive_terrain_tiles(
+                terrain, tol_map * col_scale, ntx, nty, per_tile, max_level=max_lvl, min_size=col_min_size
+            )
+        else:
+            col_tiles = {}
+        tile_tris_list = []
+        col_tris_total = 0
+        for i in range(ntx):
+            for j in range(nty):
+                v, t, nrm = adaptive_tiles[(i, j)]
+                tiles[(i, j)]["Terrain"].add("M_Terrain", v, t, nrm)
+                tile_tris_list.append((i, j, len(t)))
+                if (i, j) in col_tiles:
+                    cv, ct, cnrm = col_tiles[(i, j)]
+                    cmb = MeshBuilder()
+                    cmb.add("M_Terrain", cv, ct, cnrm)
+                    terrain_col_meshes[(i, j)] = cmb
+                    col_tris_total += len(ct)
+        total_ter_tris = sum(n for _, _, n in tile_tris_list)
+        uniform_tris = ntx * nty * per_tile * per_tile * 2
+        max_t_i, max_t_j, max_t_n = max(tile_tris_list, key=lambda x: x[2])
+        avg_t_n = total_ter_tris / max(len(tile_tris_list), 1)
+        log(f"adaptive terrain: {total_ter_tris:,} tris ({uniform_tris / max(total_ter_tris, 1):.1f}x vs uniform {uniform_tris:,}), "
+            f"avg {avg_t_n:,.0f}/tile, max T{max_t_i}{max_t_j}={max_t_n:,}; collision {col_tris_total:,} tris")
+        # Pipeline triangle-budget validation (D3 / PerformancePlan §5)
+        max_tile_budget = int(aoi_cfg.get("max_terrain_tile_triangles", tm_cfg.get("max_tile_triangles", 45000)))
+        over = [(i, j, n) for i, j, n in tile_tris_list if n > max_tile_budget]
+        if over:
+            worst_s = ", ".join(f"T{i}{j}={n:,}" for i, j, n in sorted(over, key=lambda x: -x[2])[:5])
+            raise RuntimeError(f"Terrain tile triangle budget exceeded (limit {max_tile_budget:,}/tile): {worst_s}")
+        max_avg_budget = int(tm_cfg.get("max_avg_tile_triangles", 20000))
+        if avg_t_n > max_avg_budget:
+            raise RuntimeError(f"Terrain average triangle budget exceeded: {avg_t_n:,.0f} > {max_avg_budget:,}/tile")
+        max_aoi_budget = aoi_cfg.get("max_terrain_triangles")
+        if max_aoi_budget and total_ter_tris > int(max_aoi_budget):
+            raise RuntimeError(
+                f"AOI terrain triangle budget exceeded: {total_ter_tris:,} > {int(max_aoi_budget):,} "
+                f"(adjust terrain_mesh curvature/buffers or aoi max_terrain_triangles)"
+            )
+    else:
+        for i in range(ntx):
+            for j in range(nty):
+                pe, pn = W + i * tile_m, S + j * tile_m
+                v, t, nrm = ter.grid_mesh(terrain.z, terrain.west, terrain.south, step, i * per_tile,
+                                          (i + 1) * per_tile, j * per_tile, (j + 1) * per_tile, pe, pn)
+                tiles[(i, j)]["Terrain"].add("M_Terrain", v, t, nrm)
     for i in range(ntx):
         for j in range(nty):
             pe, pn = W + i * tile_m, S + j * tile_m
-            v, t, nrm = ter.grid_mesh(terrain.z, terrain.west, terrain.south, step, i * per_tile,
-                                      (i + 1) * per_tile, j * per_tile, (j + 1) * per_tile, pe, pn)
-            tiles[(i, j)]["Terrain"].add("M_Terrain", v, t, nrm)
             cell = box(pe, pn, pe + tile_m, pn + tile_m)
             for b in water_bodies:
                 piece = b["geom"].intersection(cell)
@@ -680,11 +743,15 @@ def main():
     for k, name in enumerate(PALETTE):
         palette.add(name, [(k, 0, 0), (k + 1, 0, 0), (k, 1, 0)], [(0, 1, 2)], [(0, 0, 1)] * 3)
     palette.write_obj(out / "SM_BlockoutPalette.obj", "blockout.mtl")
+    # Save full carved heightfield for downstream builders (build_beach, build_shore, build_places, build_details)
+    hf_npz = out / "terrain_heightfield.npz"
+    np.savez_compressed(hf_npz, west=terrain.west, south=terrain.south, step=terrain.step, z=terrain.z.astype(np.float32))
     area_tag = f"RioArea:{args.aoi}"
     manifest = {"aoi": args.aoi, "crs": PROJECTED_CRS, "unreal_origin": CONFIG["unreal"], "tags": [GEN_TAG, area_tag],
                 "asset_root": f"/Game/Rio/Generated/{aoi_cfg.get('unreal_folder', 'Test_LeblonVidigal')}",
                 "outliner_root": f"Generated/{aoi_cfg.get('unreal_folder', 'Test_LeblonVidigal')}",
-                "always_loaded": bool(aoi_cfg.get("always_loaded", False)), "actors": []}
+                "always_loaded": bool(aoi_cfg.get("always_loaded", False)),
+                "terrain_heightfield": str(hf_npz), "actors": []}
     for (i, j), kinds in tiles.items():
         pe, pn = W + i * tile_m, S + j * tile_m
         x, y, z = utm_to_ue(pe, pn, 0.0)
@@ -693,11 +760,21 @@ def main():
                 continue
             name = f"SM_T{i}{j}_{kind}"
             mb.write_obj(out / "tiles" / f"{name}.obj", None)
-            manifest["actors"].append({
+            entry = {
                 "asset": name, "kind": kind, "obj": str(out / "tiles" / f"{name}.obj"),
                 "label": f"GEN_T{i}{j}_{kind}", "location_cm": [x, y, z], "tile": [i, j],
                 "pivot_utm": [pe, pn], "materials": sorted(mb.parts), "triangles": mb.triangle_count,
-                "collision": "none" if kind == "Water" else "complex_as_simple"})
+                "collision": "none" if kind == "Water" else "complex_as_simple",
+            }
+            if kind == "Terrain" and (i, j) in terrain_col_meshes:
+                cmb = terrain_col_meshes[(i, j)]
+                col_name = f"{name}_Col"
+                col_path = out / "tiles" / f"{col_name}.obj"
+                cmb.write_obj(col_path, None)
+                entry["collision_asset"] = col_name
+                entry["collision_obj"] = str(col_path)
+                entry["collision_triangles"] = cmb.triangle_count
+            manifest["actors"].append(entry)
     sea = MeshBuilder()
     pad = 3000.0  # extend the sea beyond the AOI so test levels do not end in a void
     sea.add("M_Sea", [(-pad, -pad, 0), (E - W + pad, -pad, 0), (E - W + pad, N - S + pad, 0), (-pad, N - S + pad, 0)],
