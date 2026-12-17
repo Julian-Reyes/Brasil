@@ -113,6 +113,37 @@
         }
       ],
       "drive": null
+    },
+    "L_Rio_Test_Copacabana": {
+      "map_path": "/Game/Rio/Maps/L_Rio_Test_Copacabana",
+      "description": "Densest test area (10,992 buildings): Copacabana beach, Av. Atlantica, Leme, Babilonia/Chapeu Mangueira, Forte de Copacabana, Pao de Acucar.",
+      "viewpoints": [
+        {
+          "id": "VP01_Copa_Posto3_Drive",
+          "description": "Av. Atlantica at Posto 3 looking northeast toward Leme and Morro do Leme",
+          "location_cm": [192000.0, 232000.0, 350.0],
+          "rotation_deg": {"pitch": -3.0, "yaw": -35.0, "roll": 0.0}
+        },
+        {
+          "id": "VP02_Copa_Posto3_LookSouth",
+          "description": "Copacabana Posto 3 looking southwest down the dense beachfront tower wall toward Forte",
+          "location_cm": [188900.0, 240000.0, 400.0],
+          "rotation_deg": {"pitch": -3.0, "yaw": 125.0, "roll": 0.0}
+        },
+        {
+          "id": "VP03_Copa_Inland_Dense",
+          "description": "Dense Copacabana inland canyon behind Posto 5",
+          "location_cm": [113000.0, 308000.0, 900.0],
+          "rotation_deg": {"pitch": -4.0, "yaw": -55.0, "roll": 0.0}
+        },
+        {
+          "id": "VP04_Copa_Leme_Overlook",
+          "description": "Morro do Leme overlook looking back across the full Copacabana arc",
+          "location_cm": [373200.0, 163300.0, 6200.0],
+          "rotation_deg": {"pitch": -14.0, "yaw": 140.0, "roll": 0.0}
+        }
+      ],
+      "drive": null
     }
   }
 }

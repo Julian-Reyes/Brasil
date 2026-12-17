@@ -178,6 +178,12 @@
       "machine_room_min_area_m2": 120.0,
       "machine_room_frac": [0.08, 0.2],
       "machine_room_h_m": [2.5, 4.0]
+    },
+    "building_kit": {
+      "_doc": "Modular instanced building kit (D5 / PerformancePlan §5). Rectangular/near-rectangular buildings (area/OBB >= min_fill_ratio) become HISM instances with LODs and box collision; complex courtyards & landmarks keep unique meshes.",
+      "enabled": true,
+      "min_fill_ratio": 0.68,
+      "max_module_triangles": 500
     }
   },
 

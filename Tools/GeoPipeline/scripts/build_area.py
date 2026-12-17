@@ -28,6 +28,7 @@ from shapely.strtree import STRtree
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from rio_geo import buildings as bld  # noqa: E402
+from rio_geo import building_kit as bkit  # noqa: E402
 from rio_geo import details as dt  # noqa: E402
 from rio_geo import favela as fav  # noqa: E402
 from rio_geo import places as plc  # noqa: E402
@@ -643,6 +644,14 @@ def main():
     tree = STRtree(carriageways)
     height_sources, conflicts, placed = {}, 0, 0
     fstyle, style_counts = bcfg.get("formal_style", {}), {}
+    kit_cfg = bcfg.get("building_kit", {"enabled": False})
+    kit_enabled = bool(kit_cfg.get("enabled", False))
+    kit_min_fill = float(kit_cfg.get("min_fill_ratio", 0.68))
+    kit_meta = bkit.export_kit(EXPORTS_DIR / "_kit" / "buildings",
+                               max_module_tris=int(kit_cfg.get("max_module_triangles", 500))) if kit_enabled else {}
+    # tile_instances[(i, j)][(kit_mesh_name, material_name)] -> list of [loc_cm_x, y, z, yaw_deg, sx, sy, sz]
+    tile_instances = {(i, j): {} for i in range(ntx) for j in range(nty)}
+    instanced_buildings, unique_buildings, total_kit_instances = 0, 0, 0
     house_rows = []  # placed footprints with their heights, for build_details.py (doors, wires, lookouts)
     for idx, r in buildings.iterrows():
         h, src = r["height_m"], r["height_src"]
@@ -670,6 +679,72 @@ def main():
             band_top = zg.max() + style["ground_band_m"] if style and style["ground_band_m"] else None
             lm_e = lm_reg.get(lmk.osm_id_str(r.get("id"))) if "id" in buildings else None
             off = np.array([pivot[0], pivot[1], 0.0])
+            top = zg.max() + h
+            skey = (str(r.get("osmid")), round(poly.centroid.x, 1))
+
+            # Try modular HISM instancing for standard rectangular/near-rectangular buildings (not special landmarks)
+            use_kit = False
+            obb_res = None
+            if kit_enabled and not (lm_e and (lm_e.get("form") in ("cone", "arcade") or lm_e.get("dome") or lm_e.get("manual"))):
+                obb_res = bkit.obb_instance_transform(poly, band_top if band_top else base, top, pivot)
+                if obb_res is not None and obb_res[3] >= kit_min_fill:
+                    use_kit = True
+
+            if use_kit:
+                instanced_buildings += 1
+                loc_cm, yaw_ue, sc, _ = obb_res
+                tmap = tile_instances[key]
+
+                def _push(kmesh, kmat, kloc, kyaw, ksc):
+                    nonlocal total_kit_instances
+                    tmap.setdefault((kmesh, kmat), []).append([kloc[0], kloc[1], kloc[2], kyaw, ksc[0], ksc[1], ksc[2]])
+                    total_kit_instances += 1
+
+                body_kit = "SM_Kit_Favela_House" if r["informal"] else "SM_Kit_Formal_Body"
+                parapet_h = 0.0
+                if style and style["parapet_m"]:
+                    parapet_h = float(style["parapet_m"])
+                elif r.get("parapet") == True:  # noqa: E712
+                    parapet_h = float(fcfg["roof"]["parapet_m"])
+                body_top = top + parapet_h
+                body_z0 = band_top if band_top else base
+                _push(body_kit, mat, [loc_cm[0], loc_cm[1], round(body_z0 * 100.0, 1)], yaw_ue,
+                      [sc[0], sc[1], round(max(body_top - body_z0, 0.5), 3)])
+
+                if band_top:
+                    _push("SM_Kit_Formal_Podium", "M_GroundFloor",
+                          [loc_cm[0], loc_cm[1], round(base * 100.0, 1)], yaw_ue,
+                          [sc[0], sc[1], round(max(band_top - base, 0.5), 3)])
+                if style:
+                    style_counts[mat] = style_counts.get(mat, 0) + 1
+                    if style["machine_room"]:
+                        mr_frac, mr_h = style["machine_room"]
+                        mr_k = float(np.sqrt(mr_frac)) * 0.85
+                        _push("SM_Kit_Roof_MachineRoom", "M_RoofConcrete",
+                              [loc_cm[0], loc_cm[1], round((top - 0.1) * 100.0, 1)], yaw_ue,
+                              [round(max(sc[0] * mr_k, 1.5), 3), round(max(sc[1] * mr_k, 1.5), 3), round(mr_h, 3)])
+                        style_counts["machine_rooms"] = style_counts.get("machine_rooms", 0) + 1
+                tank_top = top
+                if r.get("roof_room") == True:  # noqa: E712
+                    rm_h = float(fcfg["roof"]["room_m"])
+                    _push("SM_Kit_Favela_RoofRoom", mat,
+                          [loc_cm[0], loc_cm[1], round((top - 0.1) * 100.0, 1)], yaw_ue,
+                          [round(max(sc[0] * 0.55, 2.0), 3), round(max(sc[1] * 0.55, 2.0), 3), round(rm_h, 3)])
+                    tank_top = top + rm_h
+                if r.get("water_tank") == True:  # noqa: E712
+                    _push("SM_Kit_WaterTank", "M_WaterTank",
+                          [loc_cm[0], loc_cm[1], round(tank_top * 100.0, 1)], yaw_ue,
+                          [1.2, 1.2, 1.1])
+                roof_top = max(top + parapet_h, tank_top + (1.1 if r.get("water_tank") == True else 0.0))  # noqa: E712
+                house_rows.append({"geometry": poly, "osmid": str(r.get("osmid")), "informal": bool(r["informal"]),
+                                   "frontage": r.get("frontage") if isinstance(r.get("frontage"), str) else "",
+                                   "material": mat, "ground_min": float(zg.min()), "ground_max": float(zg.max()),
+                                   "top": float(top), "roof_top": float(roof_top)})
+                height_sources[src] = height_sources.get(src, 0) + 1
+                placed += 1
+                continue
+
+            unique_buildings += 1
             if lm_e and lm_e.get("form") in ("cone", "arcade"):  # registry forms instead of a prism
                 parts = lmk.cone(poly, zg, lm_e) if lm_e["form"] == "cone" else lmk.arcade(poly, terrain, lm_e)
                 for m_, v_, t_ in parts:
@@ -686,7 +761,6 @@ def main():
                 bm = bld.extrude(poly, base, band_top, pivot)
                 if bm is not None:
                     tiles[key]["Buildings"].add("M_GroundFloor", *bm)
-            top = zg.max() + h
             if style:
                 style_counts[mat] = style_counts.get(mat, 0) + 1
                 if style["parapet_m"]:
@@ -702,7 +776,6 @@ def main():
                         tiles[key]["Buildings"].add("M_RoofConcrete", *rm)
                         style_counts["machine_rooms"] = style_counts.get("machine_rooms", 0) + 1
             tank_top, tank_at = top, None
-            skey = (str(r.get("osmid")), round(poly.centroid.x, 1))
             if r.get("parapet") == True:  # noqa: E712 - low wall around the laje
                 ring = poly.difference(poly.buffer(-0.15, join_style="mitre"))
                 if ring.geom_type == "Polygon":
@@ -732,7 +805,8 @@ def main():
                                "top": float(top), "roof_top": float(roof_top)})
             height_sources[src] = height_sources.get(src, 0) + 1
             placed += 1
-    log(f"buildings placed: {placed}; carriageway conflicts: {conflicts}; formal styles: {style_counts}")
+    log(f"buildings placed: {placed} (instanced={instanced_buildings}, unique={unique_buildings}, "
+        f"kit_instances={total_kit_instances}); carriageway conflicts: {conflicts}; formal styles: {style_counts}")
     gpd.GeoDataFrame(house_rows, geometry="geometry", crs=PROJECTED_CRS).to_file(out / "houses.gpkg", driver="GPKG")
 
     # ---------------- write
@@ -784,6 +858,31 @@ def main():
     manifest["actors"].append({"asset": "SM_Sea", "kind": "Water", "obj": str(out / "SM_Sea.obj"),
                                "label": "GEN_Sea", "location_cm": [x, y, z], "materials": ["M_Sea"],
                                "triangles": 2, "collision": "none"})
+    # Write per-tile building kit instances JSON (D5)
+    inst_entries = []
+    if kit_enabled and total_kit_instances > 0:
+        inst_tiles = []
+        for (i, j), groups in sorted(tile_instances.items()):
+            if not groups:
+                continue
+            pe, pn = W + i * tile_m, S + j * tile_m
+            x, y, z = utm_to_ue(pe, pn, 0.0)
+            inst_tiles.append({
+                "tile": [i, j],
+                "label": f"GEN_T{i}{j}_BuildingKit",
+                "location_cm": [x, y, z],
+                "groups": [
+                    {"kit": kmesh, "material": kmat, "instances": insts}
+                    for (kmesh, kmat), insts in sorted(groups.items())
+                ],
+            })
+        inst_path = out / "building_instances.json"
+        inst_path.write_text(json.dumps({"kit_root": "/Game/Rio/Kit/Buildings", "kit": kit_meta, "tiles": inst_tiles}))
+        saved_inst = PROJECT_DIR / "Saved" / "RioPipeline" / f"{args.aoi}_building_instances.json"
+        saved_inst.parent.mkdir(parents=True, exist_ok=True)
+        saved_inst.write_text(inst_path.read_text())
+        manifest["building_kit"] = kit_meta
+        manifest["building_instances"] = str(saved_inst)
     (out / "manifest.json").write_text(json.dumps(manifest, indent=2))
     # The MCP import script can only read files under Saved/ or Content/, so mirror the manifest there.
     saved = PROJECT_DIR / "Saved" / "RioPipeline" / f"{args.aoi}_manifest.json"

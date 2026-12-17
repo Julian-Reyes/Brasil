@@ -1,0 +1,1509 @@
+{
+  "schema_version": 1,
+  "label": "d5_building_kit",
+  "mode": "editor_pie",
+  "level": "L_Rio_Test_LeblonArpoador",
+  "viewport_resolution": [
+    1014,
+    545
+  ],
+  "cvar_overrides": {},
+  "machine": {
+    "timestamp_iso": "2026-12-17T18:29:59-03:00",
+    "platform": "macOS-15.6.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "cpu_brand": "Apple M1",
+    "git_commit": "86a37ca",
+    "git_branch": "macbook/compressed-map",
+    "git_dirty": true,
+    "user_engine_ini_present": false,
+    "disk_free_gb": 113.9,
+    "disk_total_gb": 460.4,
+    "ram_total_gb": 16.0,
+    "swap_used_mb": 3414.9,
+    "ue_rss_mb": 873.9,
+    "heavy_background_apps": [
+      "Google Chrome (3122 MB RSS)"
+    ]
+  },
+  "cvars": {
+    "r.DynamicGlobalIlluminationMethod": 0,
+    "r.ReflectionMethod": 2,
+    "r.Shadow.Virtual.Enable": 0,
+    "r.Shadow.CSM.MaxCascades": 2,
+    "r.Shadow.DistanceScale": 0.5,
+    "r.VolumetricCloud": 0,
+    "r.VolumetricFog": 0,
+    "r.AntiAliasingMethod": 2,
+    "r.ScreenPercentage": 75.0,
+    "r.Nanite": 1,
+    "r.Nanite.ProjectEnabled": 1,
+    "r.Substrate": 0,
+    "r.RayTracing": 0,
+    "r.Lumen.HardwareRayTracing": 0,
+    "r.GenerateMeshDistanceFields": 0,
+    "r.AmbientOcclusionLevels": 0,
+    "r.SSR.Quality": 1,
+    "r.Streaming.PoolSize": 600.0,
+    "r.VSync": 0,
+    "t.MaxFPS": 0.0,
+    "sg.ResolutionQuality": 75.0,
+    "sg.ViewDistanceQuality": 0,
+    "sg.AntiAliasingQuality": 0,
+    "sg.ShadowQuality": 0,
+    "sg.GlobalIlluminationQuality": 0,
+    "sg.ReflectionQuality": 0,
+    "sg.PostProcessQuality": 0,
+    "sg.TextureQuality": 0,
+    "sg.EffectsQuality": 0,
+    "sg.FoliageQuality": 0,
+    "sg.ShadingQuality": 0,
+    "sg.LandscapeQuality": 0
+  },
+  "scene_inventory": {
+    "engine_version": "5.8.4-58902052+++UE5+Release-5.8",
+    "world_path": "/Game/Rio/Maps/L_Rio_Test_LeblonArpoador.L_Rio_Test_LeblonArpoador",
+    "world_name": "L_Rio_Test_LeblonArpoador",
+    "total_actors": 285,
+    "static_mesh_actors": 178,
+    "nanite_enabled_actors": 177,
+    "total_sections": 750,
+    "total_triangles": 1322559,
+    "total_nanite_triangles": 1735637,
+    "by_category": {
+      "Roads": {
+        "actors": 37,
+        "sections": 120,
+        "triangles": 528406,
+        "nanite_triangles": 528406
+      },
+      "Beach": {
+        "actors": 9,
+        "sections": 70,
+        "triangles": 202908,
+        "nanite_triangles": 202908
+      },
+      "Buildings": {
+        "actors": 33,
+        "sections": 248,
+        "triangles": 183655,
+        "nanite_triangles": 183655
+      },
+      "Terrain": {
+        "actors": 45,
+        "sections": 45,
+        "triangles": 138961,
+        "nanite_triangles": 556007
+      },
+      "BeachLife": {
+        "actors": 8,
+        "sections": 80,
+        "triangles": 97350,
+        "nanite_triangles": 97350
+      },
+      "Places": {
+        "actors": 14,
+        "sections": 60,
+        "triangles": 48388,
+        "nanite_triangles": 48388
+      },
+      "Skyline": {
+        "actors": 2,
+        "sections": 8,
+        "triangles": 42378,
+        "nanite_triangles": 42378
+      },
+      "Shore": {
+        "actors": 9,
+        "sections": 75,
+        "triangles": 39556,
+        "nanite_triangles": 39556
+      },
+      "Wires": {
+        "actors": 3,
+        "sections": 3,
+        "triangles": 19968,
+        "nanite_triangles": 19968
+      },
+      "Details": {
+        "actors": 4,
+        "sections": 27,
+        "triangles": 16530,
+        "nanite_triangles": 16530
+      },
+      "Lighting": {
+        "actors": 1,
+        "sections": 1,
+        "triangles": 3968,
+        "nanite_triangles": 0
+      },
+      "Water": {
+        "actors": 13,
+        "sections": 13,
+        "triangles": 491,
+        "nanite_triangles": 491
+      }
+    }
+  },
+  "visibility_summary": {
+    "avg_rendered_triangles": 236207,
+    "max_rendered_triangles": 320925,
+    "avg_rendered_sections": 111.8,
+    "max_rendered_sections": 144
+  },
+  "overall": {
+    "frames": 3437,
+    "duration_s": 45.89,
+    "fps": {
+      "median": 75.0,
+      "avg": 74.9,
+      "low_1pct": 66.1,
+      "low_01pct": 41.1
+    },
+    "frame_ms": {
+      "median": 13.34,
+      "avg": 13.35,
+      "p95": 13.84,
+      "p99": 15.12,
+      "max": 64.96
+    },
+    "hitches": {
+      "gt_50ms": 1,
+      "gt_100ms": 0
+    },
+    "game_thread_ms": {
+      "avg": 5.75,
+      "median": 5.53,
+      "p99": 9.88,
+      "max": 63.18
+    },
+    "render_thread_ms": {
+      "avg": 13.27,
+      "median": 13.33,
+      "p99": 22.74,
+      "max": 38.78,
+      "source": "RenderThreadTime"
+    },
+    "gpu_ms": {
+      "avg": 8.57,
+      "median": 8.47,
+      "p99": 11.82,
+      "max": 24.05
+    },
+    "rhi_thread_ms": {
+      "avg": 1.49,
+      "median": 1.45,
+      "p99": 1.98,
+      "max": 9.49
+    },
+    "rhi": {
+      "draw_calls_avg": 0.0,
+      "primitives_avg": 0.0
+    },
+    "memory_mb": {
+      "free_avg": 3485.8,
+      "rt_pool_used_avg": 164.6,
+      "tex_streaming_pool_avg": 3.6,
+      "tex_non_streaming_avg": 214.0,
+      "shader_mem_avg": 4.5
+    },
+    "actors": {
+      "static_mesh_avg": 354.0,
+      "total_avg": 595.4
+    },
+    "top_gpu_passes": [
+      {
+        "pass": "Unaccounted",
+        "avg_ms": 2.06,
+        "median_ms": 1.93
+      },
+      {
+        "pass": "SlateUI",
+        "avg_ms": 1.19,
+        "median_ms": 0.95
+      },
+      {
+        "pass": "PostProcessing",
+        "avg_ms": 0.94,
+        "median_ms": 0.93
+      },
+      {
+        "pass": "Basepass",
+        "avg_ms": 0.8,
+        "median_ms": 0.78
+      },
+      {
+        "pass": "ShadowDepths",
+        "avg_ms": 0.68,
+        "median_ms": 0.7
+      },
+      {
+        "pass": "SkyAtmosphereEditor",
+        "avg_ms": 0.67,
+        "median_ms": 0.69
+      },
+      {
+        "pass": "TAA",
+        "avg_ms": 0.42,
+        "median_ms": 0.43
+      },
+      {
+        "pass": "Prepass",
+        "avg_ms": 0.35,
+        "median_ms": 0.34
+      },
+      {
+        "pass": "Lights",
+        "avg_ms": 0.28,
+        "median_ms": 0.27
+      },
+      {
+        "pass": "ReflectionEnvironment",
+        "avg_ms": 0.26,
+        "median_ms": 0.26
+      },
+      {
+        "pass": "LightGrid",
+        "avg_ms": 0.17,
+        "median_ms": 0.15
+      },
+      {
+        "pass": "ShadowProjection",
+        "avg_ms": 0.16,
+        "median_ms": 0.16
+      }
+    ]
+  },
+  "segments": {
+    "VP01_Niemeyer_Cliff": {
+      "frames": 330,
+      "duration_s": 4.4,
+      "fps": {
+        "median": 75.0,
+        "avg": 75.0,
+        "low_1pct": 70.2,
+        "low_01pct": 67.5
+      },
+      "frame_ms": {
+        "median": 13.33,
+        "avg": 13.34,
+        "p95": 13.83,
+        "p99": 14.25,
+        "max": 14.93
+      },
+      "hitches": {
+        "gt_50ms": 0,
+        "gt_100ms": 0
+      },
+      "game_thread_ms": {
+        "avg": 5.36,
+        "median": 5.3,
+        "p99": 6.28,
+        "max": 7.53
+      },
+      "render_thread_ms": {
+        "avg": 13.31,
+        "median": 13.32,
+        "p99": 22.9,
+        "max": 23.53,
+        "source": "RenderThreadTime"
+      },
+      "gpu_ms": {
+        "avg": 8.25,
+        "median": 8.28,
+        "p99": 10.05,
+        "max": 11.21
+      },
+      "rhi_thread_ms": {
+        "avg": 1.46,
+        "median": 1.44,
+        "p99": 1.87,
+        "max": 2.36
+      },
+      "rhi": {
+        "draw_calls_avg": 0.0,
+        "primitives_avg": 0.0
+      },
+      "memory_mb": {
+        "free_avg": 3467.8,
+        "rt_pool_used_avg": 164.6,
+        "tex_streaming_pool_avg": 3.6,
+        "tex_non_streaming_avg": 214.0,
+        "shader_mem_avg": 4.5
+      },
+      "actors": {
+        "static_mesh_avg": 330.0,
+        "total_avg": 550.0
+      },
+      "top_gpu_passes": [
+        {
+          "pass": "Unaccounted",
+          "avg_ms": 1.78,
+          "median_ms": 1.74
+        },
+        {
+          "pass": "SlateUI",
+          "avg_ms": 1.64,
+          "median_ms": 1.65
+        },
+        {
+          "pass": "PostProcessing",
+          "avg_ms": 0.93,
+          "median_ms": 0.93
+        },
+        {
+          "pass": "Basepass",
+          "avg_ms": 0.72,
+          "median_ms": 0.72
+        },
+        {
+          "pass": "SkyAtmosphereEditor",
+          "avg_ms": 0.69,
+          "median_ms": 0.69
+        },
+        {
+          "pass": "ShadowDepths",
+          "avg_ms": 0.51,
+          "median_ms": 0.51
+        },
+        {
+          "pass": "TAA",
+          "avg_ms": 0.43,
+          "median_ms": 0.44
+        },
+        {
+          "pass": "Prepass",
+          "avg_ms": 0.28,
+          "median_ms": 0.33
+        },
+        {
+          "pass": "Lights",
+          "avg_ms": 0.27,
+          "median_ms": 0.26
+        },
+        {
+          "pass": "ReflectionEnvironment",
+          "avg_ms": 0.26,
+          "median_ms": 0.25
+        },
+        {
+          "pass": "LightGrid",
+          "avg_ms": 0.16,
+          "median_ms": 0.15
+        },
+        {
+          "pass": "ShadowProjection",
+          "avg_ms": 0.15,
+          "median_ms": 0.15
+        }
+      ],
+      "visibility": {
+        "rendered_actors": 17,
+        "rendered_sections": 88,
+        "rendered_triangles": 185224,
+        "rendered_triangles_by_category": {
+          "Beach": 45450,
+          "Skyline": 42378,
+          "Buildings": 40220,
+          "Roads": 37398,
+          "Terrain": 9214,
+          "BeachLife": 6594,
+          "Lighting": 3968,
+          "Water": 2
+        }
+      }
+    },
+    "VP02_Leblon_Drive_East": {
+      "frames": 331,
+      "duration_s": 4.43,
+      "fps": {
+        "median": 75.0,
+        "avg": 74.7,
+        "low_1pct": 58.1,
+        "low_01pct": 28.2
+      },
+      "frame_ms": {
+        "median": 13.33,
+        "avg": 13.39,
+        "p95": 14.52,
+        "p99": 17.2,
+        "max": 37.02
+      },
+      "hitches": {
+        "gt_50ms": 0,
+        "gt_100ms": 0
+      },
+      "game_thread_ms": {
+        "avg": 6.24,
+        "median": 5.75,
+        "p99": 17.63,
+        "max": 28.41
+      },
+      "render_thread_ms": {
+        "avg": 13.26,
+        "median": 13.28,
+        "p99": 23.0,
+        "max": 38.78,
+        "source": "RenderThreadTime"
+      },
+      "gpu_ms": {
+        "avg": 8.54,
+        "median": 8.34,
+        "p99": 12.21,
+        "max": 20.88
+      },
+      "rhi_thread_ms": {
+        "avg": 1.56,
+        "median": 1.52,
+        "p99": 2.2,
+        "max": 2.78
+      },
+      "rhi": {
+        "draw_calls_avg": 0.0,
+        "primitives_avg": 0.0
+      },
+      "memory_mb": {
+        "free_avg": 3388.7,
+        "rt_pool_used_avg": 164.9,
+        "tex_streaming_pool_avg": 3.6,
+        "tex_non_streaming_avg": 214.0,
+        "shader_mem_avg": 4.5
+      },
+      "actors": {
+        "static_mesh_avg": 345.0,
+        "total_avg": 580.0
+      },
+      "top_gpu_passes": [
+        {
+          "pass": "Unaccounted",
+          "avg_ms": 2.45,
+          "median_ms": 2.18
+        },
+        {
+          "pass": "SlateUI",
+          "avg_ms": 1.15,
+          "median_ms": 0.98
+        },
+        {
+          "pass": "PostProcessing",
+          "avg_ms": 0.91,
+          "median_ms": 0.93
+        },
+        {
+          "pass": "ShadowDepths",
+          "avg_ms": 0.72,
+          "median_ms": 0.71
+        },
+        {
+          "pass": "Basepass",
+          "avg_ms": 0.68,
+          "median_ms": 0.7
+        },
+        {
+          "pass": "SkyAtmosphereEditor",
+          "avg_ms": 0.63,
+          "median_ms": 0.68
+        },
+        {
+          "pass": "TAA",
+          "avg_ms": 0.38,
+          "median_ms": 0.42
+        },
+        {
+          "pass": "Prepass",
+          "avg_ms": 0.28,
+          "median_ms": 0.3
+        },
+        {
+          "pass": "Lights",
+          "avg_ms": 0.28,
+          "median_ms": 0.28
+        },
+        {
+          "pass": "ReflectionEnvironment",
+          "avg_ms": 0.26,
+          "median_ms": 0.26
+        },
+        {
+          "pass": "LightGrid",
+          "avg_ms": 0.16,
+          "median_ms": 0.15
+        },
+        {
+          "pass": "ShadowProjection",
+          "avg_ms": 0.16,
+          "median_ms": 0.16
+        }
+      ],
+      "visibility": {
+        "rendered_actors": 18,
+        "rendered_sections": 103,
+        "rendered_triangles": 209540,
+        "rendered_triangles_by_category": {
+          "Buildings": 58345,
+          "Beach": 53224,
+          "Skyline": 42378,
+          "Roads": 30198,
+          "BeachLife": 12248,
+          "Terrain": 9177,
+          "Lighting": 3968,
+          "Water": 2
+        }
+      }
+    },
+    "VP03_JardimDeAlah_Canal": {
+      "frames": 331,
+      "duration_s": 4.42,
+      "fps": {
+        "median": 74.9,
+        "avg": 75.0,
+        "low_1pct": 66.0,
+        "low_01pct": 51.8
+      },
+      "frame_ms": {
+        "median": 13.34,
+        "avg": 13.34,
+        "p95": 14.03,
+        "p99": 15.15,
+        "max": 21.15
+      },
+      "hitches": {
+        "gt_50ms": 0,
+        "gt_100ms": 0
+      },
+      "game_thread_ms": {
+        "avg": 5.73,
+        "median": 5.59,
+        "p99": 8.13,
+        "max": 9.71
+      },
+      "render_thread_ms": {
+        "avg": 13.33,
+        "median": 13.34,
+        "p99": 22.83,
+        "max": 24.23,
+        "source": "RenderThreadTime"
+      },
+      "gpu_ms": {
+        "avg": 8.63,
+        "median": 8.41,
+        "p99": 13.62,
+        "max": 17.8
+      },
+      "rhi_thread_ms": {
+        "avg": 1.53,
+        "median": 1.49,
+        "p99": 2.04,
+        "max": 2.38
+      },
+      "rhi": {
+        "draw_calls_avg": 0.0,
+        "primitives_avg": 0.0
+      },
+      "memory_mb": {
+        "free_avg": 3417.4,
+        "rt_pool_used_avg": 163.7,
+        "tex_streaming_pool_avg": 3.6,
+        "tex_non_streaming_avg": 214.0,
+        "shader_mem_avg": 4.5
+      },
+      "actors": {
+        "static_mesh_avg": 360.0,
+        "total_avg": 607.0
+      },
+      "top_gpu_passes": [
+        {
+          "pass": "Unaccounted",
+          "avg_ms": 2.07,
+          "median_ms": 1.88
+        },
+        {
+          "pass": "SlateUI",
+          "avg_ms": 1.03,
+          "median_ms": 0.92
+        },
+        {
+          "pass": "PostProcessing",
+          "avg_ms": 0.96,
+          "median_ms": 0.96
+        },
+        {
+          "pass": "Basepass",
+          "avg_ms": 0.9,
+          "median_ms": 0.91
+        },
+        {
+          "pass": "ShadowDepths",
+          "avg_ms": 0.7,
+          "median_ms": 0.7
+        },
+        {
+          "pass": "SkyAtmosphereEditor",
+          "avg_ms": 0.66,
+          "median_ms": 0.69
+        },
+        {
+          "pass": "Prepass",
+          "avg_ms": 0.41,
+          "median_ms": 0.39
+        },
+        {
+          "pass": "TAA",
+          "avg_ms": 0.4,
+          "median_ms": 0.42
+        },
+        {
+          "pass": "Lights",
+          "avg_ms": 0.3,
+          "median_ms": 0.28
+        },
+        {
+          "pass": "ReflectionEnvironment",
+          "avg_ms": 0.29,
+          "median_ms": 0.28
+        },
+        {
+          "pass": "ShadowProjection",
+          "avg_ms": 0.17,
+          "median_ms": 0.16
+        },
+        {
+          "pass": "LightGrid",
+          "avg_ms": 0.15,
+          "median_ms": 0.15
+        }
+      ],
+      "visibility": {
+        "rendered_actors": 35,
+        "rendered_sections": 134,
+        "rendered_triangles": 280701,
+        "rendered_triangles_by_category": {
+          "Roads": 106396,
+          "Buildings": 49464,
+          "Skyline": 42378,
+          "Beach": 26068,
+          "Places": 24504,
+          "Terrain": 18295,
+          "Shore": 9450,
+          "Lighting": 3968,
+          "Water": 178
+        }
+      }
+    },
+    "VP04_Posto9_BeachLife": {
+      "frames": 330,
+      "duration_s": 4.42,
+      "fps": {
+        "median": 74.9,
+        "avg": 74.7,
+        "low_1pct": 50.7,
+        "low_01pct": 42.1
+      },
+      "frame_ms": {
+        "median": 13.35,
+        "avg": 13.38,
+        "p95": 13.88,
+        "p99": 19.73,
+        "max": 24.08
+      },
+      "hitches": {
+        "gt_50ms": 0,
+        "gt_100ms": 0
+      },
+      "game_thread_ms": {
+        "avg": 5.79,
+        "median": 5.59,
+        "p99": 10.53,
+        "max": 16.01
+      },
+      "render_thread_ms": {
+        "avg": 13.36,
+        "median": 13.33,
+        "p99": 22.72,
+        "max": 26.38,
+        "source": "RenderThreadTime"
+      },
+      "gpu_ms": {
+        "avg": 8.42,
+        "median": 8.35,
+        "p99": 11.93,
+        "max": 22.26
+      },
+      "rhi_thread_ms": {
+        "avg": 1.51,
+        "median": 1.47,
+        "p99": 1.88,
+        "max": 2.02
+      },
+      "rhi": {
+        "draw_calls_avg": 0.0,
+        "primitives_avg": 0.0
+      },
+      "memory_mb": {
+        "free_avg": 3404.3,
+        "rt_pool_used_avg": 166.3,
+        "tex_streaming_pool_avg": 3.6,
+        "tex_non_streaming_avg": 214.0,
+        "shader_mem_avg": 4.5
+      },
+      "actors": {
+        "static_mesh_avg": 360.0,
+        "total_avg": 607.0
+      },
+      "top_gpu_passes": [
+        {
+          "pass": "Unaccounted",
+          "avg_ms": 1.84,
+          "median_ms": 1.72
+        },
+        {
+          "pass": "SlateUI",
+          "avg_ms": 1.0,
+          "median_ms": 0.91
+        },
+        {
+          "pass": "PostProcessing",
+          "avg_ms": 0.96,
+          "median_ms": 0.96
+        },
+        {
+          "pass": "ShadowDepths",
+          "avg_ms": 0.82,
+          "median_ms": 0.84
+        },
+        {
+          "pass": "Basepass",
+          "avg_ms": 0.79,
+          "median_ms": 0.83
+        },
+        {
+          "pass": "SkyAtmosphereEditor",
+          "avg_ms": 0.63,
+          "median_ms": 0.68
+        },
+        {
+          "pass": "TAA",
+          "avg_ms": 0.4,
+          "median_ms": 0.43
+        },
+        {
+          "pass": "Prepass",
+          "avg_ms": 0.4,
+          "median_ms": 0.38
+        },
+        {
+          "pass": "Lights",
+          "avg_ms": 0.28,
+          "median_ms": 0.27
+        },
+        {
+          "pass": "ReflectionEnvironment",
+          "avg_ms": 0.25,
+          "median_ms": 0.25
+        },
+        {
+          "pass": "LightGrid",
+          "avg_ms": 0.16,
+          "median_ms": 0.15
+        },
+        {
+          "pass": "ShadowProjection",
+          "avg_ms": 0.16,
+          "median_ms": 0.16
+        }
+      ],
+      "visibility": {
+        "rendered_actors": 26,
+        "rendered_sections": 144,
+        "rendered_triangles": 320925,
+        "rendered_triangles_by_category": {
+          "Beach": 81254,
+          "Roads": 72372,
+          "Buildings": 56444,
+          "BeachLife": 50728,
+          "Skyline": 42378,
+          "Terrain": 13779,
+          "Lighting": 3968,
+          "Water": 2
+        }
+      }
+    },
+    "VP05_Posto9_Skyline_West": {
+      "frames": 331,
+      "duration_s": 4.43,
+      "fps": {
+        "median": 75.0,
+        "avg": 74.8,
+        "low_1pct": 64.8,
+        "low_01pct": 19.5
+      },
+      "frame_ms": {
+        "median": 13.34,
+        "avg": 13.38,
+        "p95": 13.83,
+        "p99": 15.44,
+        "max": 64.96
+      },
+      "hitches": {
+        "gt_50ms": 1,
+        "gt_100ms": 0
+      },
+      "game_thread_ms": {
+        "avg": 5.85,
+        "median": 5.47,
+        "p99": 8.35,
+        "max": 63.18
+      },
+      "render_thread_ms": {
+        "avg": 13.12,
+        "median": 13.34,
+        "p99": 23.3,
+        "max": 30.79,
+        "source": "RenderThreadTime"
+      },
+      "gpu_ms": {
+        "avg": 8.37,
+        "median": 8.27,
+        "p99": 12.74,
+        "max": 20.53
+      },
+      "rhi_thread_ms": {
+        "avg": 1.53,
+        "median": 1.47,
+        "p99": 2.05,
+        "max": 9.49
+      },
+      "rhi": {
+        "draw_calls_avg": 0.0,
+        "primitives_avg": 0.0
+      },
+      "memory_mb": {
+        "free_avg": 3576.8,
+        "rt_pool_used_avg": 165.3,
+        "tex_streaming_pool_avg": 3.6,
+        "tex_non_streaming_avg": 214.0,
+        "shader_mem_avg": 4.5
+      },
+      "actors": {
+        "static_mesh_avg": 328.3,
+        "total_avg": 542.9
+      },
+      "top_gpu_passes": [
+        {
+          "pass": "Unaccounted",
+          "avg_ms": 1.67,
+          "median_ms": 1.58
+        },
+        {
+          "pass": "SlateUI",
+          "avg_ms": 0.98,
+          "median_ms": 0.9
+        },
+        {
+          "pass": "Basepass",
+          "avg_ms": 0.96,
+          "median_ms": 0.98
+        },
+        {
+          "pass": "PostProcessing",
+          "avg_ms": 0.96,
+          "median_ms": 0.96
+        },
+        {
+          "pass": "ShadowDepths",
+          "avg_ms": 0.73,
+          "median_ms": 0.75
+        },
+        {
+          "pass": "SkyAtmosphereEditor",
+          "avg_ms": 0.64,
+          "median_ms": 0.68
+        },
+        {
+          "pass": "Prepass",
+          "avg_ms": 0.49,
+          "median_ms": 0.47
+        },
+        {
+          "pass": "TAA",
+          "avg_ms": 0.4,
+          "median_ms": 0.42
+        },
+        {
+          "pass": "Lights",
+          "avg_ms": 0.26,
+          "median_ms": 0.26
+        },
+        {
+          "pass": "ReflectionEnvironment",
+          "avg_ms": 0.25,
+          "median_ms": 0.26
+        },
+        {
+          "pass": "GPUSceneUpdate",
+          "avg_ms": 0.17,
+          "median_ms": 0.14
+        },
+        {
+          "pass": "LightGrid",
+          "avg_ms": 0.15,
+          "median_ms": 0.15
+        }
+      ],
+      "visibility": {
+        "rendered_actors": 25,
+        "rendered_sections": 132,
+        "rendered_triangles": 304678,
+        "rendered_triangles_by_category": {
+          "Beach": 80636,
+          "BeachLife": 66950,
+          "Roads": 52884,
+          "Buildings": 46993,
+          "Skyline": 42378,
+          "Terrain": 9959,
+          "Lighting": 3968,
+          "Places": 908,
+          "Water": 2
+        }
+      }
+    },
+    "VP06_Ipanema_Inland_Urban": {
+      "frames": 331,
+      "duration_s": 4.42,
+      "fps": {
+        "median": 75.0,
+        "avg": 75.0,
+        "low_1pct": 69.4,
+        "low_01pct": 42.9
+      },
+      "frame_ms": {
+        "median": 13.34,
+        "avg": 13.34,
+        "p95": 13.8,
+        "p99": 14.42,
+        "max": 24.18
+      },
+      "hitches": {
+        "gt_50ms": 0,
+        "gt_100ms": 0
+      },
+      "game_thread_ms": {
+        "avg": 5.6,
+        "median": 5.45,
+        "p99": 7.27,
+        "max": 19.6
+      },
+      "render_thread_ms": {
+        "avg": 13.27,
+        "median": 13.33,
+        "p99": 22.49,
+        "max": 26.29,
+        "source": "RenderThreadTime"
+      },
+      "gpu_ms": {
+        "avg": 8.19,
+        "median": 8.06,
+        "p99": 10.87,
+        "max": 24.05
+      },
+      "rhi_thread_ms": {
+        "avg": 1.48,
+        "median": 1.45,
+        "p99": 1.84,
+        "max": 1.97
+      },
+      "rhi": {
+        "draw_calls_avg": 0.0,
+        "primitives_avg": 0.0
+      },
+      "memory_mb": {
+        "free_avg": 3577.3,
+        "rt_pool_used_avg": 164.8,
+        "tex_streaming_pool_avg": 3.6,
+        "tex_non_streaming_avg": 214.0,
+        "shader_mem_avg": 4.5
+      },
+      "actors": {
+        "static_mesh_avg": 317.0,
+        "total_avg": 521.0
+      },
+      "top_gpu_passes": [
+        {
+          "pass": "Unaccounted",
+          "avg_ms": 1.8,
+          "median_ms": 1.65
+        },
+        {
+          "pass": "SlateUI",
+          "avg_ms": 1.25,
+          "median_ms": 0.98
+        },
+        {
+          "pass": "PostProcessing",
+          "avg_ms": 0.93,
+          "median_ms": 0.93
+        },
+        {
+          "pass": "Basepass",
+          "avg_ms": 0.7,
+          "median_ms": 0.7
+        },
+        {
+          "pass": "SkyAtmosphereEditor",
+          "avg_ms": 0.67,
+          "median_ms": 0.69
+        },
+        {
+          "pass": "ShadowDepths",
+          "avg_ms": 0.59,
+          "median_ms": 0.59
+        },
+        {
+          "pass": "TAA",
+          "avg_ms": 0.43,
+          "median_ms": 0.44
+        },
+        {
+          "pass": "Prepass",
+          "avg_ms": 0.3,
+          "median_ms": 0.33
+        },
+        {
+          "pass": "Lights",
+          "avg_ms": 0.29,
+          "median_ms": 0.29
+        },
+        {
+          "pass": "ReflectionEnvironment",
+          "avg_ms": 0.27,
+          "median_ms": 0.27
+        },
+        {
+          "pass": "LightGrid",
+          "avg_ms": 0.18,
+          "median_ms": 0.15
+        },
+        {
+          "pass": "ShadowProjection",
+          "avg_ms": 0.16,
+          "median_ms": 0.16
+        }
+      ],
+      "visibility": {
+        "rendered_actors": 19,
+        "rendered_sections": 73,
+        "rendered_triangles": 152552,
+        "rendered_triangles_by_category": {
+          "Roads": 47172,
+          "Buildings": 42958,
+          "Skyline": 42378,
+          "Terrain": 11345,
+          "Shore": 4712,
+          "Lighting": 3968,
+          "Water": 19
+        }
+      }
+    },
+    "VP07_Arpoador_LookWest": {
+      "frames": 331,
+      "duration_s": 4.41,
+      "fps": {
+        "median": 75.0,
+        "avg": 75.0,
+        "low_1pct": 70.0,
+        "low_01pct": 68.1
+      },
+      "frame_ms": {
+        "median": 13.33,
+        "avg": 13.34,
+        "p95": 13.76,
+        "p99": 14.29,
+        "max": 14.72
+      },
+      "hitches": {
+        "gt_50ms": 0,
+        "gt_100ms": 0
+      },
+      "game_thread_ms": {
+        "avg": 5.46,
+        "median": 5.37,
+        "p99": 7.25,
+        "max": 7.69
+      },
+      "render_thread_ms": {
+        "avg": 13.33,
+        "median": 13.33,
+        "p99": 22.51,
+        "max": 22.87,
+        "source": "RenderThreadTime"
+      },
+      "gpu_ms": {
+        "avg": 8.39,
+        "median": 8.26,
+        "p99": 11.83,
+        "max": 12.19
+      },
+      "rhi_thread_ms": {
+        "avg": 1.43,
+        "median": 1.4,
+        "p99": 1.85,
+        "max": 2.14
+      },
+      "rhi": {
+        "draw_calls_avg": 0.0,
+        "primitives_avg": 0.0
+      },
+      "memory_mb": {
+        "free_avg": 3470.7,
+        "rt_pool_used_avg": 163.8,
+        "tex_streaming_pool_avg": 3.6,
+        "tex_non_streaming_avg": 214.0,
+        "shader_mem_avg": 4.5
+      },
+      "actors": {
+        "static_mesh_avg": 338.0,
+        "total_avg": 562.0
+      },
+      "top_gpu_passes": [
+        {
+          "pass": "Unaccounted",
+          "avg_ms": 1.97,
+          "median_ms": 1.83
+        },
+        {
+          "pass": "SlateUI",
+          "avg_ms": 1.3,
+          "median_ms": 1.05
+        },
+        {
+          "pass": "PostProcessing",
+          "avg_ms": 0.97,
+          "median_ms": 0.93
+        },
+        {
+          "pass": "Basepass",
+          "avg_ms": 0.79,
+          "median_ms": 0.79
+        },
+        {
+          "pass": "SkyAtmosphereEditor",
+          "avg_ms": 0.68,
+          "median_ms": 0.69
+        },
+        {
+          "pass": "ShadowDepths",
+          "avg_ms": 0.46,
+          "median_ms": 0.46
+        },
+        {
+          "pass": "TAA",
+          "avg_ms": 0.45,
+          "median_ms": 0.45
+        },
+        {
+          "pass": "Prepass",
+          "avg_ms": 0.31,
+          "median_ms": 0.33
+        },
+        {
+          "pass": "Lights",
+          "avg_ms": 0.26,
+          "median_ms": 0.26
+        },
+        {
+          "pass": "ReflectionEnvironment",
+          "avg_ms": 0.26,
+          "median_ms": 0.26
+        },
+        {
+          "pass": "LightGrid",
+          "avg_ms": 0.17,
+          "median_ms": 0.15
+        },
+        {
+          "pass": "ShadowProjection",
+          "avg_ms": 0.15,
+          "median_ms": 0.15
+        }
+      ],
+      "visibility": {
+        "rendered_actors": 22,
+        "rendered_sections": 97,
+        "rendered_triangles": 198296,
+        "rendered_triangles_by_category": {
+          "Roads": 51734,
+          "Beach": 50754,
+          "Skyline": 42378,
+          "Terrain": 22002,
+          "BeachLife": 13998,
+          "Buildings": 11673,
+          "Lighting": 3968,
+          "Places": 1787,
+          "Water": 2
+        }
+      }
+    },
+    "VP08_Cantagalo_Overlook": {
+      "frames": 332,
+      "duration_s": 4.43,
+      "fps": {
+        "median": 75.0,
+        "avg": 75.0,
+        "low_1pct": 70.9,
+        "low_01pct": 48.1
+      },
+      "frame_ms": {
+        "median": 13.33,
+        "avg": 13.34,
+        "p95": 13.73,
+        "p99": 14.1,
+        "max": 23.93
+      },
+      "hitches": {
+        "gt_50ms": 0,
+        "gt_100ms": 0
+      },
+      "game_thread_ms": {
+        "avg": 5.42,
+        "median": 5.32,
+        "p99": 6.66,
+        "max": 15.75
+      },
+      "render_thread_ms": {
+        "avg": 13.3,
+        "median": 13.35,
+        "p99": 22.16,
+        "max": 22.5,
+        "source": "RenderThreadTime"
+      },
+      "gpu_ms": {
+        "avg": 9.41,
+        "median": 9.42,
+        "p99": 11.37,
+        "max": 13.88
+      },
+      "rhi_thread_ms": {
+        "avg": 1.41,
+        "median": 1.37,
+        "p99": 1.82,
+        "max": 2.18
+      },
+      "rhi": {
+        "draw_calls_avg": 0.0,
+        "primitives_avg": 0.0
+      },
+      "memory_mb": {
+        "free_avg": 3478.0,
+        "rt_pool_used_avg": 164.9,
+        "tex_streaming_pool_avg": 3.7,
+        "tex_non_streaming_avg": 214.0,
+        "shader_mem_avg": 4.5
+      },
+      "actors": {
+        "static_mesh_avg": 370.0,
+        "total_avg": 628.0
+      },
+      "top_gpu_passes": [
+        {
+          "pass": "Unaccounted",
+          "avg_ms": 2.57,
+          "median_ms": 2.49
+        },
+        {
+          "pass": "SlateUI",
+          "avg_ms": 1.33,
+          "median_ms": 1.06
+        },
+        {
+          "pass": "PostProcessing",
+          "avg_ms": 0.93,
+          "median_ms": 0.93
+        },
+        {
+          "pass": "ShadowDepths",
+          "avg_ms": 0.82,
+          "median_ms": 0.82
+        },
+        {
+          "pass": "Basepass",
+          "avg_ms": 0.78,
+          "median_ms": 0.78
+        },
+        {
+          "pass": "SkyAtmosphereEditor",
+          "avg_ms": 0.69,
+          "median_ms": 0.69
+        },
+        {
+          "pass": "TAA",
+          "avg_ms": 0.43,
+          "median_ms": 0.44
+        },
+        {
+          "pass": "Prepass",
+          "avg_ms": 0.33,
+          "median_ms": 0.35
+        },
+        {
+          "pass": "Lights",
+          "avg_ms": 0.28,
+          "median_ms": 0.28
+        },
+        {
+          "pass": "ReflectionEnvironment",
+          "avg_ms": 0.28,
+          "median_ms": 0.28
+        },
+        {
+          "pass": "LightGrid",
+          "avg_ms": 0.18,
+          "median_ms": 0.15
+        },
+        {
+          "pass": "ShadowProjection",
+          "avg_ms": 0.17,
+          "median_ms": 0.17
+        }
+      ],
+      "visibility": {
+        "rendered_actors": 30,
+        "rendered_sections": 123,
+        "rendered_triangles": 237737,
+        "rendered_triangles_by_category": {
+          "Roads": 84706,
+          "Skyline": 42378,
+          "Terrain": 41539,
+          "Wires": 19968,
+          "Details": 16530,
+          "Shore": 14470,
+          "Buildings": 14107,
+          "Lighting": 3968,
+          "Water": 71
+        }
+      }
+    },
+    "DRIVE_VieiraSouto": {
+      "frames": 790,
+      "duration_s": 10.54,
+      "fps": {
+        "median": 75.0,
+        "avg": 75.0,
+        "low_1pct": 69.8,
+        "low_01pct": 44.9
+      },
+      "frame_ms": {
+        "median": 13.33,
+        "avg": 13.34,
+        "p95": 13.76,
+        "p99": 14.32,
+        "max": 24.45
+      },
+      "hitches": {
+        "gt_50ms": 0,
+        "gt_100ms": 0
+      },
+      "game_thread_ms": {
+        "avg": 5.98,
+        "median": 5.75,
+        "p99": 11.43,
+        "max": 24.66
+      },
+      "render_thread_ms": {
+        "avg": 13.23,
+        "median": 13.32,
+        "p99": 22.38,
+        "max": 22.89,
+        "source": "RenderThreadTime"
+      },
+      "gpu_ms": {
+        "avg": 8.72,
+        "median": 8.66,
+        "p99": 10.9,
+        "max": 12.33
+      },
+      "rhi_thread_ms": {
+        "avg": 1.48,
+        "median": 1.44,
+        "p99": 1.93,
+        "max": 2.88
+      },
+      "rhi": {
+        "draw_calls_avg": 0.0,
+        "primitives_avg": 0.0
+      },
+      "memory_mb": {
+        "free_avg": 3530.0,
+        "rt_pool_used_avg": 163.9,
+        "tex_streaming_pool_avg": 3.6,
+        "tex_non_streaming_avg": 214.0,
+        "shader_mem_avg": 4.5
+      },
+      "actors": {
+        "static_mesh_avg": 388.9,
+        "total_avg": 664.8
+      },
+      "top_gpu_passes": [
+        {
+          "pass": "Unaccounted",
+          "avg_ms": 2.2,
+          "median_ms": 2.17
+        },
+        {
+          "pass": "SlateUI",
+          "avg_ms": 1.14,
+          "median_ms": 0.93
+        },
+        {
+          "pass": "PostProcessing",
+          "avg_ms": 0.94,
+          "median_ms": 0.94
+        },
+        {
+          "pass": "Basepass",
+          "avg_ms": 0.81,
+          "median_ms": 0.8
+        },
+        {
+          "pass": "ShadowDepths",
+          "avg_ms": 0.71,
+          "median_ms": 0.7
+        },
+        {
+          "pass": "SkyAtmosphereEditor",
+          "avg_ms": 0.69,
+          "median_ms": 0.69
+        },
+        {
+          "pass": "TAA",
+          "avg_ms": 0.43,
+          "median_ms": 0.44
+        },
+        {
+          "pass": "Prepass",
+          "avg_ms": 0.36,
+          "median_ms": 0.36
+        },
+        {
+          "pass": "Lights",
+          "avg_ms": 0.27,
+          "median_ms": 0.27
+        },
+        {
+          "pass": "ReflectionEnvironment",
+          "avg_ms": 0.26,
+          "median_ms": 0.26
+        },
+        {
+          "pass": "LightGrid",
+          "avg_ms": 0.17,
+          "median_ms": 0.15
+        },
+        {
+          "pass": "ShadowProjection",
+          "avg_ms": 0.16,
+          "median_ms": 0.16
+        }
+      ]
+    }
+  }
+}
